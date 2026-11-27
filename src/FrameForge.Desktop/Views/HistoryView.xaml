@@ -37,17 +37,17 @@
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Text="{Binding InputFileName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0">
-                                        <Run Text="{Binding OriginalSizeBytes, Converter={StaticResource FileSizeConverter}}" />
+                                        <Run Text="{Binding OriginalSizeBytes, Mode=OneWay, Converter={StaticResource FileSizeConverter}}" />
                                         <Run Text=" → " />
-                                        <Run Text="{Binding OutputSizeBytes, Converter={StaticResource FileSizeConverter}}" FontWeight="SemiBold" />
+                                        <Run Text="{Binding OutputSizeBytes, Mode=OneWay, Converter={StaticResource FileSizeConverter}}" FontWeight="SemiBold" />
                                         <Run Text=" (" />
-                                        <Run Text="{Binding ReductionPercent, StringFormat=-{0:0.#}%}" />
+                                        <Run Text="{Binding ReductionPercent, Mode=OneWay, StringFormat=-{0:0.#}%}" />
                                         <Run Text=") • " />
-                                        <Run Text="{Binding PresetName}" />
+                                        <Run Text="{Binding PresetName, Mode=OneWay}" />
                                         <Run Text=" • " />
-                                        <Run Text="{Binding EncoderUsed}" />
+                                        <Run Text="{Binding EncoderUsed, Mode=OneWay}" />
                                         <Run Text=" • " />
-                                        <Run Text="{Binding Status, Converter={StaticResource JobStatusToText}}" />
+                                        <Run Text="{Binding Status, Mode=OneWay, Converter={StaticResource JobStatusToText}}" />
                                     </TextBlock>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">

@@ -37,11 +37,11 @@
                                 <StackPanel Grid.Column="0" Margin="0,0,16,0">
                                     <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Style="{StaticResource MutedTextStyle}" Margin="0,2,0,6">
-                                        <Run Text="{Binding PresetName}" />
+                                        <Run Text="{Binding PresetName, Mode=OneWay}" />
                                         <Run Text=" • " />
-                                        <Run Text="{Binding Status, Converter={StaticResource JobStatusToText}}" FontWeight="SemiBold" />
+                                        <Run Text="{Binding Status, Mode=OneWay, Converter={StaticResource JobStatusToText}}" FontWeight="SemiBold" />
                                         <Run Text=" — " />
-                                        <Run Text="{Binding StatusMessage}" />
+                                        <Run Text="{Binding StatusMessage, Mode=OneWay}" />
                                     </TextBlock>
                                     <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100" Style="{StaticResource ModernProgressBarStyle}" />
                                 </StackPanel>

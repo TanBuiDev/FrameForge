@@ -58,7 +58,9 @@ public sealed class NullToVisibilityConverter : IValueConverter
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        bool isNotNull = value is not null && (value is not string s || !string.IsNullOrWhiteSpace(s));
+        bool isNotNull = value is not null
+                         && (value is not string s || !string.IsNullOrWhiteSpace(s))
+                         && (value is not int i || i > 0);
         if (Invert) isNotNull = !isNotNull;
         return isNotNull ? Visibility.Visible : Visibility.Collapsed;
     }

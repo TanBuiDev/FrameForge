@@ -20,6 +20,7 @@ namespace FrameForge.Desktop;
 public partial class App : System.Windows.Application
 {
     private ServiceProvider? _serviceProvider;
+    private int _isShowingUnhandledDialog;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -35,8 +36,18 @@ public partial class App : System.Windows.Application
         DispatcherUnhandledException += (_, args) =>
         {
             logger.Error("Unhandled UI exception", args.Exception);
-            MessageBox.Show($"Đã xảy ra lỗi không mong muốn:\n{args.Exception.Message}", "FrameForge", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
+            if (Interlocked.CompareExchange(ref _isShowingUnhandledDialog, 1, 0) == 0)
+            {
+                try
+                {
+                    MessageBox.Show($"Đã xảy ra lỗi không mong muốn:\n{args.Exception.Message}", "FrameForge", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    Interlocked.Exchange(ref _isShowingUnhandledDialog, 0);
+                }
+            }
         };
 
         try
