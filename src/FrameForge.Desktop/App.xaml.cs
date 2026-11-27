@@ -29,20 +29,34 @@ public partial class App : System.Windows.Application
         ConfigureServices(services);
         _serviceProvider = services.BuildServiceProvider();
 
+        var logger = _serviceProvider.GetRequiredService<ILoggingService>();
+        logger.Info("FrameForge starting up...");
+
         DispatcherUnhandledException += (_, args) =>
         {
-            var logger = _serviceProvider?.GetService<ILoggingService>();
-            logger?.Error("Unhandled UI exception", args.Exception);
+            logger.Error("Unhandled UI exception", args.Exception);
             MessageBox.Show($"Đã xảy ra lỗi không mong muốn:\n{args.Exception.Message}", "FrameForge", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
         };
 
-        var mainVm = _serviceProvider.GetRequiredService<MainViewModel>();
-        var mainWindow = new MainWindow(mainVm);
-        MainWindow = mainWindow;
-        mainWindow.Show();
+        try
+        {
+            var mainVm = _serviceProvider.GetRequiredService<MainViewModel>();
+            var mainWindow = new MainWindow(mainVm);
+            MainWindow = mainWindow;
+            mainWindow.Show();
+            mainWindow.Activate();
+            logger.Info("MainWindow shown.");
 
-        await mainVm.InitializeAsync();
+            await mainVm.InitializeAsync();
+            logger.Info("MainViewModel initialized.");
+        }
+        catch (Exception ex)
+        {
+            logger.Error("Fatal startup exception", ex);
+            MessageBox.Show($"Lỗi khởi động FrameForge:\n{ex}", "FrameForge", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)
