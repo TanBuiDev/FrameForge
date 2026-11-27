@@ -1,0 +1,136 @@
+<UserControl x:Class="FrameForge.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20">
+        <StackPanel MaxWidth="920">
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="{DynamicResource SettingsHeader}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Cấu hình giao diện, ngôn ngữ, đường dẫn FFmpeg, tăng tốc phần cứng và hành vi xuất tệp." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <!-- Appearance & Language -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
+                <StackPanel>
+                    <TextBlock Text="Giao diện &amp; Ngôn ngữ" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Chủ đề (Theme)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" Style="{StaticResource ModernComboBoxStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Ngôn ngữ (Language)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage}" Style="{StaticResource ModernComboBoxStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- FFmpeg & Hardware Encoders -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
+                <StackPanel>
+                    <TextBlock Text="Quản lý FFmpeg &amp; Tăng tốc phần cứng" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding FfmpegVersionDisplay, StringFormat=Phiên bản: {0}}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding FfmpegPathDisplay, StringFormat=FFmpeg: {0}}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding FfprobePathDisplay, StringFormat=FFprobe: {0}}" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,10" TextTrimming="CharacterEllipsis" />
+
+                    <TextBlock Text="Thư mục FFmpeg tùy chỉnh (để trống để tự tìm trong PATH / thư mục ứng dụng)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding CustomFFmpegDirectory, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                        <Button Grid.Column="1" Content="Chọn..." Style="{StaticResource SecondaryButtonStyle}" Command="{Binding BrowseFFmpegDirectoryCommand}" Margin="8,0,0,0" />
+                        <Button Grid.Column="2" Content="Kiểm tra phần cứng" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ReprobeFFmpegCommand}" Margin="8,0,0,0" />
+                        <Button Grid.Column="3" Content="Tải FFmpeg" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding OpenFFmpegWebsiteCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <TextBlock Text="Kết quả xác minh Encoder thực tế trên máy:" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
+                    <ItemsControl ItemsSource="{Binding DetectedEncoders}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="10,6" Margin="0,0,0,4" CornerRadius="6" Background="{DynamicResource SurfaceSecondaryBgBrush}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="90" />
+                                            <ColumnDefinition Width="90" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding EncoderName}" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Hardware}" Style="{StaticResource MutedTextStyle}" />
+                                        <TextBlock Grid.Column="2" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="Không khả dụng" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsAvailable}" Value="True">
+                                                            <Setter Property="Text" Value="Sẵn sàng" />
+                                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Grid.Column="3" Text="{Binding DiagnosticMessage}" Style="{StaticResource MutedTextStyle}" TextTrimming="CharacterEllipsis" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Output & Queue Policy -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
+                <StackPanel>
+                    <TextBlock Text="Đầu ra &amp; Hàng đợi" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12" />
+                    <CheckBox IsChecked="{Binding UseSourceDirectoryForOutput}" Content="Mặc định lưu video đầu ra cùng thư mục với video gốc (không ghi đè gốc)" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <Grid Margin="0,0,0,12" Visibility="{Binding UseSourceDirectoryForOutput, Converter={StaticResource InvBoolToVis}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding CustomOutputDirectory, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                        <Button Grid.Column="1" Content="Chọn thư mục..." Style="{StaticResource SecondaryButtonStyle}" Command="{Binding BrowseDefaultOutputDirectoryCommand}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Phần cứng mặc định" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding HardwareOptions}" SelectedItem="{Binding DefaultHardware}" Style="{StaticResource ModernComboBoxStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Số tác vụ chạy song song" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding ParallelJobOptions}" SelectedItem="{Binding MaxParallelJobs}" Style="{StaticResource ModernComboBoxStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Số lần thử lại tối đa (Target Size)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding MaxRetries, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Lưu cài đặt" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveSettingsCommand}" Margin="0,0,12,0" />
+                        <TextBlock Text="{Binding StatusBanner}" VerticalAlignment="Center" Foreground="{DynamicResource SuccessBrush}" FontWeight="Medium" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

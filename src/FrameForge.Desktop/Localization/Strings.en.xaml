@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AppTitle">FrameForge</sys:String>
+    <sys:String x:Key="NavCompress">Compress Video</sys:String>
+    <sys:String x:Key="NavConvert">Format Convert</sys:String>
+    <sys:String x:Key="NavQueue">Queue</sys:String>
+    <sys:String x:Key="NavHistory">History</sys:String>
+    <sys:String x:Key="NavSettings">Settings</sys:String>
+
+    <sys:String x:Key="FFmpegReady">FFmpeg Ready</sys:String>
+    <sys:String x:Key="FFmpegNotFound">FFmpeg Not Found</sys:String>
+
+    <sys:String x:Key="CompressHeader">Target-Size Video Compression</sys:String>
+    <sys:String x:Key="CompressSubtitle">Drop screen recordings or videos, pick a target file size, and compress automatically with FFmpeg.</sys:String>
+    <sys:String x:Key="DropZoneTitle">Drag and drop one or more videos here</sys:String>
+    <sys:String x:Key="DropZoneSubtitle">Supports MP4, MKV, MOV, AVI, WebM, M4V — source files are never modified</sys:String>
+    <sys:String x:Key="BtnSelectFiles">Select Video Files...</sys:String>
+    <sys:String x:Key="BtnStartCompress">Start Compression</sys:String>
+    <sys:String x:Key="BtnCancel">Cancel</sys:String>
+    <sys:String x:Key="BtnAddToQueue">Add to Queue</sys:String>
+    <sys:String x:Key="BtnOpenVideo">Open Video</sys:String>
+    <sys:String x:Key="BtnOpenFolder">Open Folder</sys:String>
+    <sys:String x:Key="BtnSavePreset">Save as New Preset</sys:String>
+
+    <sys:String x:Key="LabelPreset">Processing Preset</sys:String>
+    <sys:String x:Key="LabelTargetSize">Target File Size</sys:String>
+    <sys:String x:Key="LabelKeepAudio">Keep Audio</sys:String>
+    <sys:String x:Key="LabelFps">Frame Rate (FPS)</sys:String>
+    <sys:String x:Key="LabelHardware">Hardware Acceleration</sys:String>
+    <sys:String x:Key="LabelOutputFolder">Output Folder (default: same as source)</sys:String>
+    <sys:String x:Key="LabelAdvancedSettings">Advanced Settings</sys:String>
+
+    <sys:String x:Key="ConvertHeader">Video Format Conversion</sys:String>
+    <sys:String x:Key="ConvertSubtitle">Convert containers/codecs or fast-remux via Stream Copy without re-encoding.</sys:String>
+    <sys:String x:Key="QueueHeader">Processing Queue</sys:String>
+    <sys:String x:Key="HistoryHeader">Local Processing History</sys:String>
+    <sys:String x:Key="SettingsHeader">Application Settings</sys:String>
+</ResourceDictionary>

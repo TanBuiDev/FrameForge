@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FrameForge.Desktop</RootNamespace>
+    <AssemblyName>FrameForge</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrameForge.Domain\FrameForge.Domain.csproj" />
+    <ProjectReference Include="..\FrameForge.Application\FrameForge.Application.csproj" />
+    <ProjectReference Include="..\FrameForge.Multimedia\FrameForge.Multimedia.csproj" />
+    <ProjectReference Include="..\FrameForge.Infrastructure\FrameForge.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

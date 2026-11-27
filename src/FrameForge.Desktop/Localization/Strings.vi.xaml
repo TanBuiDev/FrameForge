@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AppTitle">FrameForge</sys:String>
+    <sys:String x:Key="NavCompress">Nén video</sys:String>
+    <sys:String x:Key="NavConvert">Chuyển đổi định dạng</sys:String>
+    <sys:String x:Key="NavQueue">Hàng đợi</sys:String>
+    <sys:String x:Key="NavHistory">Lịch sử</sys:String>
+    <sys:String x:Key="NavSettings">Cài đặt</sys:String>
+
+    <sys:String x:Key="FFmpegReady">FFmpeg Sẵn sàng</sys:String>
+    <sys:String x:Key="FFmpegNotFound">Chưa tìm thấy FFmpeg</sys:String>
+
+    <sys:String x:Key="CompressHeader">Nén video theo dung lượng mục tiêu</sys:String>
+    <sys:String x:Key="CompressSubtitle">Kéo thả video quay màn hình hoặc video thường, chọn dung lượng mục tiêu và nén tự động bằng FFmpeg.</sys:String>
+    <sys:String x:Key="DropZoneTitle">Kéo thả một hoặc nhiều video vào đây</sys:String>
+    <sys:String x:Key="DropZoneSubtitle">Hỗ trợ MP4, MKV, MOV, AVI, WebM, M4V — giữ nguyên video gốc</sys:String>
+    <sys:String x:Key="BtnSelectFiles">Chọn tệp video...</sys:String>
+    <sys:String x:Key="BtnStartCompress">Bắt đầu nén</sys:String>
+    <sys:String x:Key="BtnCancel">Hủy</sys:String>
+    <sys:String x:Key="BtnAddToQueue">Thêm vào hàng đợi</sys:String>
+    <sys:String x:Key="BtnOpenVideo">Mở video</sys:String>
+    <sys:String x:Key="BtnOpenFolder">Mở thư mục</sys:String>
+    <sys:String x:Key="BtnSavePreset">Lưu thành preset mới</sys:String>
+
+    <sys:String x:Key="LabelPreset">Preset xử lý</sys:String>
+    <sys:String x:Key="LabelTargetSize">Dung lượng mục tiêu</sys:String>
+    <sys:String x:Key="LabelKeepAudio">Giữ âm thanh</sys:String>
+    <sys:String x:Key="LabelFps">Khung hình (FPS)</sys:String>
+    <sys:String x:Key="LabelHardware">Tăng tốc phần cứng</sys:String>
+    <sys:String x:Key="LabelOutputFolder">Thư mục xuất (mặc định: cùng thư mục gốc)</sys:String>
+    <sys:String x:Key="LabelAdvancedSettings">Cài đặt nâng cao</sys:String>
+
+    <sys:String x:Key="ConvertHeader">Chuyển đổi định dạng video</sys:String>
+    <sys:String x:Key="ConvertSubtitle">Chuyển đổi container/codec hoặc Remux siêu nhanh bằng Stream Copy không giảm chất lượng.</sys:String>
+    <sys:String x:Key="QueueHeader">Hàng đợi xử lý</sys:String>
+    <sys:String x:Key="HistoryHeader">Lịch sử xử lý cục bộ</sys:String>
+    <sys:String x:Key="SettingsHeader">Cài đặt ứng dụng</sys:String>
+</ResourceDictionary>

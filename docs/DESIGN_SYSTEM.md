@@ -1,0 +1,31 @@
+# Hệ Thống Thiết Kế UI/UX — FrameForge
+
+## 1. Triết lý thiết kế
+
+FrameForge áp dụng phong cách **Windows 11 Fluent Design** tối giản, ưu tiên khả năng đọc và sự rõ ràng cho công việc kỹ thuật hằng ngày:
+- Nền trung tính phân tầng rõ ràng (`CanvasBgBrush` → `SidebarBgBrush` → `SurfaceBgBrush` → `SurfaceSecondaryBgBrush`).
+- Một màu Accent chính (`#2563EB` trên Light Mode / `#3B82F6` trên Dark Mode) kết hợp màu ngữ nghĩa chuẩn cho `Success`, `Warning`, `Danger`.
+- Không lạm dụng gradient, bóng đổ nặng hay hiệu ứng kính mờ làm giảm độ tương phản.
+
+## 2. Cấu trúc Design Tokens (`src/FrameForge.Desktop/DesignSystem/`)
+
+- `Tokens/Colors.Light.xaml` — Bảng màu Light Mode.
+- `Tokens/Colors.Dark.xaml` — Bảng màu Dark Mode.
+- `Tokens/TypographyAndSpacing.xaml` — Font (`Segoe UI Variable`, `Cascadia Mono` cho số liệu kỹ thuật), cỡ chữ, bo góc (`6/10/12px`), chiều cao chuẩn điều khiển (`36px`).
+- `Styles/Controls.xaml` — Bộ style tái sử dụng: `PrimaryButtonStyle`, `SecondaryButtonStyle`, `DangerButtonStyle`, `SidebarNavRadioStyle`, `TargetChipRadioStyle`, `CardBorderStyle`, `ModernTextBoxStyle`, `ModernComboBoxStyle`, `ModernProgressBarStyle`.
+
+## 3. Chuyển đổi Theme & Đa ngôn ngữ động
+
+`ThemeAndLocalizationManager.cs` thay thế nóng `ResourceDictionary` trong `Application.Current.Resources.MergedDictionaries`:
+- **Theme:** Hỗ trợ `System` (đọc khóa Registry `AppsUseLightTheme` của Windows), `Light`, `Dark`.
+- **Ngôn ngữ:** `Localization/Strings.vi.xaml` (Tiếng Việt — mặc định) và `Localization/Strings.en.xaml` (Tiếng Anh).
+
+### Cách thêm ngôn ngữ mới
+1. Tạo tệp `src/FrameForge.Desktop/Localization/Strings.<lang>.xaml` sao chép khóa từ `Strings.en.xaml`.
+2. Thêm giá trị mới vào enum `LanguagePreference` trong `FrameForge.Domain/Enums/DomainEnums.cs`.
+3. Cập nhật ánh xạ URI trong `ThemeAndLocalizationManager.ApplyLanguage`.
+
+## 4. Hỗ trợ DPI & Khả năng truy cập
+
+- `app.manifest` khai báo `PerMonitorV2` DPI Awareness và `longPathAware=true`.
+- Mọi màn hình chính đều đặt trong `ScrollViewer` kết hợp Grid co giãn, đảm bảo không cắt mất nội dung ở tỷ lệ phóng đại Windows `100%`, `125%`, `150%`, `175%` và `200%`.

@@ -1,0 +1,65 @@
+<UserControl x:Class="FrameForge.Desktop.Views.QueueView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="{DynamicResource QueueHeader}" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="Quản lý danh sách video xử lý nối tiếp hoặc song song theo cấu hình." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
+            <WrapPanel VerticalAlignment="Center">
+                <Button Content="Thêm video..." Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddFilesCommand}" Margin="0,0,8,6" />
+                <ComboBox ItemsSource="{Binding AvailablePresets}" SelectedItem="{Binding BatchPreset}" DisplayMemberPath="Name" Width="230" Style="{StaticResource ModernComboBoxStyle}" Margin="0,0,8,6" />
+                <Button Content="Áp dụng preset cho tác vụ chờ" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ApplyPresetToAllPendingCommand}" Margin="0,0,8,6" />
+                <Button Content="Chạy hàng đợi" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartQueueCommand}" Margin="0,0,8,6" />
+                <Button Content="Hủy tất cả" Style="{StaticResource DangerButtonStyle}" Command="{Binding CancelAllCommand}" Margin="0,0,8,6" />
+                <Button Content="Xóa đã xong" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ClearCompletedCommand}" Margin="0,0,0,6" />
+            </WrapPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Style="{StaticResource MutedTextStyle}" Margin="0,2,0,6">
+                                        <Run Text="{Binding PresetName}" />
+                                        <Run Text=" • " />
+                                        <Run Text="{Binding Status, Converter={StaticResource JobStatusToText}}" FontWeight="SemiBold" />
+                                        <Run Text=" — " />
+                                        <Run Text="{Binding StatusMessage}" />
+                                    </TextBlock>
+                                    <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100" Style="{StaticResource ModernProgressBarStyle}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="↑" Width="32" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                    <Button Content="↓" Width="32" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                    <Button Content="Thử lại" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.RetryItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                    <Button Content="Mở" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenItemFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputFilePath}" Visibility="{Binding OutputFilePath, Converter={StaticResource NullToVis}}" Margin="0,0,4,0" />
+                                    <Button Content="Thư mục" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenItemFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputFilePath}" Visibility="{Binding OutputFilePath, Converter={StaticResource NullToVis}}" Margin="0,0,4,0" />
+                                    <Button Content="Hủy" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.CancelItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                    <Button Content="Xóa" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

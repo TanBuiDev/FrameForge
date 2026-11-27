@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrameForge.Domain/FrameForge.Domain.csproj" />
+    <Project Path="src/FrameForge.Application/FrameForge.Application.csproj" />
+    <Project Path="src/FrameForge.Multimedia/FrameForge.Multimedia.csproj" />
+    <Project Path="src/FrameForge.Infrastructure/FrameForge.Infrastructure.csproj" />
+    <Project Path="src/FrameForge.Desktop/FrameForge.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FrameForge.UnitTests/FrameForge.UnitTests.csproj" />
+    <Project Path="tests/FrameForge.IntegrationTests/FrameForge.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
