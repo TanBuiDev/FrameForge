@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using FrameForge.Application.Abstractions;
 using FrameForge.Desktop.ViewModels;
 
 namespace FrameForge.Desktop.Views;
@@ -7,13 +8,18 @@ namespace FrameForge.Desktop.Views;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private readonly ILoggingService? _logger;
 
-    public MainWindow(MainViewModel viewModel)
+    public MainWindow(MainViewModel viewModel, ILoggingService? logger = null)
     {
         InitializeComponent();
         _viewModel = viewModel;
+        _logger = logger;
         DataContext = viewModel;
         Closing += OnWindowClosing;
+        Loaded += (_, _) => _logger?.Info($"MainWindow Loaded: Visible={IsVisible}, State={WindowState}, Rect=({Left},{Top},{ActualWidth}x{ActualHeight}), ShowInTaskbar={ShowInTaskbar}");
+        ContentRendered += (_, _) => _logger?.Info($"MainWindow ContentRendered: Visible={IsVisible}, Title='{Title}'");
+        Closed += (_, _) => _logger?.Info("MainWindow Closed.");
     }
 
     private void OnWindowClosing(object? sender, CancelEventArgs e)

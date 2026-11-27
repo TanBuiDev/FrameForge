@@ -42,8 +42,10 @@ public partial class App : System.Windows.Application
         try
         {
             var mainVm = _serviceProvider.GetRequiredService<MainViewModel>();
-            var mainWindow = new MainWindow(mainVm);
+            var mainWindow = new MainWindow(mainVm, logger);
             MainWindow = mainWindow;
+            mainWindow.WindowState = WindowState.Normal;
+            mainWindow.ShowInTaskbar = true;
             mainWindow.Show();
             mainWindow.Activate();
             logger.Info("MainWindow shown.");
