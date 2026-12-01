@@ -1,0 +1,46 @@
+name: Wasm Native build
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      BuildConfig:
+        required: true
+        type: string
+        default: "Release"
+
+jobs:
+  native-build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Install aarch64-linux-gnu-gcc
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu && sudo apt-get install -y g++-aarch64-linux-gnu
+
+      - name: Install gcc-arm-linux-gnueabihf
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-linux-gnueabihf && sudo apt-get install -y g++-arm-linux-gnueabihf
+
+      - name: Install Emscripten
+        uses: mymindstorm/setup-emsdk@4528d102f7230f0e7b276855c01ea1159be0e984
+
+      - name: Run wasm build
+        run: |
+          make wasm BUILD_TYPE=${{ inputs.BuildConfig }}
+          make wasm ENGINE=parakeet BUILD_TYPE=${{ inputs.BuildConfig }}
+
+      - name: Remove Emscripten
+        run: rm -rf emsdk*
+
+      - name: Upload Wasm Build Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: wasm-build
+          path: "runtimes/Whisper.net.Run*/browser-wasm/*"
+          retention-days: 7

@@ -1,0 +1,41 @@
+name: Windows OpenVino native build
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      BuildConfig:
+        required: true
+        type: string
+        default: "Release"
+
+jobs:
+  native-build:
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Add msbuild to PATH
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57
+
+      - name: Run Build
+        run: |
+          Invoke-WebRequest -Uri https://storage.openvinotoolkit.org/repositories/openvino/packages/2024.4.1/windows/w_openvino_toolkit_windows_2024.4.1.16618.643f23d1318_x86_64.zip -OutFile openvino.zip
+          Expand-Archive -Path openvino.zip -DestinationPath openvino
+          .\openvino\w_openvino_toolkit_windows_2024.4.1.16618.643f23d1318_x86_64\setupvars.ps1
+          Import-Module ./windows-scripts.ps1
+          BuildWindows -Arch "x64" -Configuration ${{ inputs.BuildConfig }}  -OpenVino $true
+        shell: pwsh
+
+      - name: Upload Windows OpenVino Build Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-openvino-build
+          path: "runtimes/Whisper.net.Run*/win-*/*"
+          retention-days: 7
