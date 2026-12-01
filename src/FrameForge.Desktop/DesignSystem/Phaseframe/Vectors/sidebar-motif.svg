@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 420" preserveAspectRatio="none" role="img" aria-label="FrameForge Sidebar vector motif">
+  <title>FrameForge Sidebar motif</title>
+  <path d="M 0,420 L 260,180 260,250 75,420 Z" fill="#8C64EF" opacity="0.16"/>
+  <path d="M 0,420 L 260,250 260,300 90,420 Z" fill="#332359" opacity="0.48"/>
+  <path d="M 0,420 L 260,325 260,420 Z" fill="#8C64EF" opacity="0.1"/>
+  <path d="M 120,420 L 260,292 260,302 132,420 Z" fill="#8C64EF" opacity="0.45"/>
+  <path d="M 205,420 L 260,369 260,378 215,420 Z" fill="#D0F85D" opacity="0.42"/>
+  <path d="M 0,345 L 74,277 74,297 0,365 Z" fill="#8C64EF" opacity="0.24"/>
+</svg>

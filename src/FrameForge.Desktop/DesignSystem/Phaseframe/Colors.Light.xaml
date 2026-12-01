@@ -1,0 +1,102 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Full replacement for existing Colors.* dictionaries; stage only until integration. -->
+    <SolidColorBrush x:Key="CanvasBgBrush" Color="#F2F0F8" />
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="#EBE8F3" />
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceSecondaryBgBrush" Color="#F7F5FC" />
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#EAE6F4" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#DED9E9" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#B5ADC8" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#191923" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#514B66" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#635D75" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#BEED4C" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#A7D83B" />
+    <SolidColorBrush x:Key="AccentSoftBgBrush" Color="#EDF5CD" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#171A13" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#166534" />
+    <SolidColorBrush x:Key="SuccessSoftBgBrush" Color="#E4F4E8" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#92400E" />
+    <SolidColorBrush x:Key="WarningSoftBgBrush" Color="#FFF1D9" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#A51D35" />
+    <SolidColorBrush x:Key="DangerSoftBgBrush" Color="#FCE9EE" />
+    <SolidColorBrush x:Key="PhaseVioletBrush" Color="#6241B3" />
+    <SolidColorBrush x:Key="PhaseVioletSoftBrush" Color="#EDE7FA" />
+    <SolidColorBrush x:Key="PhaseLinkBrush" Color="#5932AB" />
+    <SolidColorBrush x:Key="PhaseFocusBrush" Color="#6640BE" />
+    <SolidColorBrush x:Key="PhaseSidebarTextBrush" Color="#F4F1FA" />
+    <SolidColorBrush x:Key="PhaseSidebarMutedBrush" Color="#BEB8D0" />
+    <SolidColorBrush x:Key="PhaseSidebarHoverBrush" Color="#2B263E" />
+    <SolidColorBrush x:Key="PhaseSidebarBorderBrush" Color="#39324E" />
+    <SolidColorBrush x:Key="PhaseOnDarkBrush" Color="#F4F1FA" />
+    <SolidColorBrush x:Key="PhaseOnDarkMutedBrush" Color="#C9C2DD" />
+    <SolidColorBrush x:Key="PhaseTimelineBgBrush" Color="#191925" />
+    <SolidColorBrush x:Key="PhaseTimelineRulerBrush" Color="#B9B3CD" />
+    <SolidColorBrush x:Key="PhaseTimelineWaveBrush" Color="#A99AF7" />
+    <SolidColorBrush x:Key="PhaseTimelinePlayheadBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseSegmentFillBrush" Color="#34285D" />
+    <SolidColorBrush x:Key="PhaseSegmentAltFillBrush" Color="#233D57" />
+    <SolidColorBrush x:Key="PhaseSegmentSelectedFillBrush" Color="#34451E" />
+    <SolidColorBrush x:Key="PhaseSegmentBorderBrush" Color="#B19AF7" />
+    <SolidColorBrush x:Key="PhaseSegmentAltBorderBrush" Color="#85BDE9" />
+    <SolidColorBrush x:Key="PhaseSegmentSelectedBorderBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseSegmentTextBrush" Color="#F4F1FA" />
+    <SolidColorBrush x:Key="PhaseOverlayBrush" Color="#AA151420" />
+    <SolidColorBrush x:Key="PhaseDisabledTextBrush" Color="#746E83" />
+    <SolidColorBrush x:Key="PhaseDisabledBgBrush" Color="#E9E5EF" />
+    <SolidColorBrush x:Key="PhaseGridLineBrush" Color="#D9D4E5" />
+    <SolidColorBrush x:Key="PhaseMediaMatteBrush" Color="#101018" />
+    <SolidColorBrush x:Key="PhaseInputBgBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PhaseTrackBrush" Color="#D8D3E5" />
+    <SolidColorBrush x:Key="PhaseBrandCitronBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseBrandMineralVioletBrush" Color="#A99AF7" />
+    <SolidColorBrush x:Key="PhaseBrandGraphiteBrush" Color="#191923" />
+    <SolidColorBrush x:Key="PhaseBrandWarmPaperBrush" Color="#F4F1EA" />
+
+    <LinearGradientBrush x:Key="PhaseCanvasGradientBrush" StartPoint="0,0" EndPoint="1,1" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#F8F7FC" />
+        <GradientStop Offset="0.62" Color="#F0EDF8" />
+        <GradientStop Offset="1" Color="#E9E5F3" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhaseSidebarGradientBrush" StartPoint="0,0" EndPoint="0,1" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#13131F" />
+        <GradientStop Offset="0.62" Color="#1B192A" />
+        <GradientStop Offset="1" Color="#252039" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhaseHeaderGradientBrush" StartPoint="0,0" EndPoint="1,0" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#F6F3FC" />
+        <GradientStop Offset="0.55" Color="#F0EDF8" />
+        <GradientStop Offset="1" Color="#DCD3F0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhaseImportGradientBrush" StartPoint="0,0" EndPoint="1,1" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#201A37" />
+        <GradientStop Offset="0.55" Color="#211C34" />
+        <GradientStop Offset="1" Color="#30234B" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhasePrimaryGradientBrush" StartPoint="0,0" EndPoint="1,1" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#E2FF8C" />
+        <GradientStop Offset="0.55" Color="#D0F85D" />
+        <GradientStop Offset="1" Color="#B8E64C" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhasePanelGradientBrush" StartPoint="0,0" EndPoint="0,1" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="1" Color="#F7F5FC" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PhaseProgressGradientBrush" StartPoint="0,0" EndPoint="1,0" MappingMode="RelativeToBoundingBox">
+        <GradientStop Offset="0" Color="#A99AF7" />
+        <GradientStop Offset="0.55" Color="#A99AF7" />
+        <GradientStop Offset="1" Color="#D0F85D" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="PhaseAmbientGlowBrush" Center="0.85,0.05" GradientOrigin="0.85,0.05" RadiusX="0.85" RadiusY="0.8">
+        <GradientStop Offset="0" Color="#208C64EF" />
+        <GradientStop Offset="1" Color="#008C64EF" />
+    </RadialGradientBrush>
+</ResourceDictionary>

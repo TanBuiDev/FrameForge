@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Use Path Data + Stroke; 24-DIP stroke icons, not images. -->
+    <StreamGeometry x:Key="PhaseIconCompress">M3,5 H21 M3,19 H21 M12,2 V9 M8,5 L12,9 16,5 M12,22 V15 M8,19 L12,15 16,19</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconCut">M5,6 A3,3 0 1 0 5,12 A3,3 0 1 0 5,6 M5,14 A3,3 0 1 0 5,20 A3,3 0 1 0 5,14 M8,10 L21,21 M8,16 L21,3</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconConvert">M3,8 H20 L16,4 M20,8 L16,12 M21,16 H4 L8,12 M4,16 L8,20</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconQueue">M3,5 H21 M3,12 H21 M3,19 H21 M3,5 V6 M3,12 V13 M3,19 V20</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconHistory">M12,3 A9,9 0 1 1 3,12 M3,4 V12 H10 M12,7 V12 L16,15</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconSettings">M12,3 L15,6 19,6 19,10 22,12 19,14 19,18 15,18 12,21 9,18 5,18 5,14 2,12 5,10 5,6 9,6 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconFolder">M2,6 H10 L12,9 H22 V20 H2 Z</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconImport">M3,14 V21 H21 V14 M12,3 V15 M7,8 L12,3 17,8</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconPlay">M7,3 L21,12 7,21 Z</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconPause">M8,4 V20 M16,4 V20</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconTarget">M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,8 A4,4 0 1 0 12,16 A4,4 0 1 0 12,8</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconCheck">M4,12 L9,17 20,6</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconPlus">M12,4 V20 M4,12 H20</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconChevron">M6,9 L12,15 18,9</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconHome">M2,11 L12,3 22,11 M5,9 V21 H19 V9 M10,21 V15 H14 V21</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconClock">M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,7 V12 L16,15</StreamGeometry>
+    <StreamGeometry x:Key="PhaseIconLayers">M12,3 L22,8 12,13 2,8 Z M2,12 L12,17 22,12 M2,16 L12,21 22,16</StreamGeometry>
+</ResourceDictionary>
