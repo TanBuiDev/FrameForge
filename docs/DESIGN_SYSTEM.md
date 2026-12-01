@@ -1,5 +1,7 @@
 # Hệ Thống Thiết Kế UI/UX — FrameForge
 
+> **Hướng thiết kế kế tiếp (đã chọn): Phaseframe Studio 2.0.** Xem [đặc tả triển khai](FrameForge_Phaseframe_UI_Implementation.md) và tài nguyên XAML/SVG tại `src/FrameForge.Desktop/DesignSystem/Phaseframe/`. Các mục bên dưới mô tả hệ thống hiện hành trước khi tích hợp; mọi UI mới tuân thủ Phaseframe Studio.
+
 ## 1. Triết lý thiết kế
 
 FrameForge áp dụng phong cách **Windows 11 Fluent Design** tối giản, ưu tiên khả năng đọc và sự rõ ràng cho công việc kỹ thuật hằng ngày:

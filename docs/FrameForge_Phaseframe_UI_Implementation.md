@@ -27,7 +27,7 @@ Brush roles:
 |---|---|---|
 | Workspace | PhaseCanvasGradientBrush | TextPrimaryBrush |
 | General card | SurfaceBgBrush or PhasePanelGradientBrush | TextPrimaryBrush |
-| Sidebar (both themes) | PhaseSidebarGradientBrush | PhaseSidebarTextBrush / PhaseSidebarMutedTextBrush (resource name PhaseSidebarMutedBrush) |
+| Sidebar (both themes) | PhaseSidebarGradientBrush | PhaseSidebarTextBrush / PhaseSidebarMutedBrush |
 | Header | PhaseHeaderGradientBrush + PhaseHeaderPatternBrush | TextPrimaryBrush, reserve left text safe zone |
 | Drop zone (both) | PhaseImportGradientBrush + PhaseImportPatternBrush | PhaseOnDarkBrush / PhaseOnDarkMutedBrush |
 | Primary action | PhasePrimaryGradientBrush or AccentBrush | AccentTextBrush |
