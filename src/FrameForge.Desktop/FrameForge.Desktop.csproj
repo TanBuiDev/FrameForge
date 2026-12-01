@@ -5,8 +5,12 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>FrameForge.Desktop</RootNamespace>
     <AssemblyName>FrameForge</AssemblyName>
+    <ApplicationIcon>Resources\Brand\FrameForge.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Brand\*" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />

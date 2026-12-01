@@ -4,7 +4,12 @@
 
 FrameForge áp dụng phong cách **Windows 11 Fluent Design** tối giản, ưu tiên khả năng đọc và sự rõ ràng cho công việc kỹ thuật hằng ngày:
 - Nền trung tính phân tầng rõ ràng (`CanvasBgBrush` → `SidebarBgBrush` → `SurfaceBgBrush` → `SurfaceSecondaryBgBrush`).
-- Một màu Accent chính (`#2563EB` trên Light Mode / `#3B82F6` trên Dark Mode) kết hợp màu ngữ nghĩa chuẩn cho `Success`, `Warning`, `Danger`.
+- Bộ nhận diện **Phaseframe v1.0**:
+  - **Light Mode:** Nền ấm `#F4F1EA`, chữ `#191923`, Accent `#3E5420` với chữ trên accent `#FFFFFF`, phụ `#5942AA`.
+  - **Dark Mode:** Nền `#111118`, bề mặt `#191923`, chữ `#F4F1EA`, Accent `#D0F85D` với chữ trên accent `#111118`, phụ `#A99AF7`.
+  - Màu ngữ nghĩa (`Success`, `Warning`, `Danger`) giữ nguyên chuẩn dễ đọc, không dùng citron thay cho màu trạng thái.
+  - Biểu tượng vector `FrameForgeBrandMark` (`DesignSystem/Brand/BrandMark.{Light|Dark}.xaml`) và icon ứng dụng `Resources/Brand/FrameForge.ico` (16–256 px).
+  - Tagline đa ngôn ngữ: VI `"Định hình từng khung hình."` • EN `"Shape every frame."`.
 - Không lạm dụng gradient, bóng đổ nặng hay hiệu ứng kính mờ làm giảm độ tương phản.
 
 ## 2. Cấu trúc Design Tokens (`src/FrameForge.Desktop/DesignSystem/`)

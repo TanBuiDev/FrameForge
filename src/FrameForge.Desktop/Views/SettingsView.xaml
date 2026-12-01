@@ -131,6 +131,22 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
+
+            <!-- About / Brand Info -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Grid.Column="0" Source="{DynamicResource FrameForgeBrandMark}" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,14,0" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="FrameForge v1.0.0" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="{DynamicResource AppTagline}" Style="{StaticResource BodyTextStyle}" Margin="0,2,0,0" />
+                        <TextBlock Text="Windows Desktop Video Studio • 100% Local Offline Processing • .NET 10 + WPF + FFmpeg" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

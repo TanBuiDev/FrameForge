@@ -8,6 +8,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="DesignSystem/Tokens/Colors.Light.xaml" />
+                <ResourceDictionary Source="DesignSystem/Brand/BrandMark.Light.xaml" />
                 <ResourceDictionary Source="DesignSystem/Tokens/TypographyAndSpacing.xaml" />
                 <ResourceDictionary Source="Localization/Strings.vi.xaml" />
                 <ResourceDictionary Source="DesignSystem/Styles/Controls.xaml" />

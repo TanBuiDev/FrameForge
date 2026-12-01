@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <sys:String x:Key="AppTitle">FrameForge</sys:String>
+    <sys:String x:Key="AppTagline">Shape every frame.</sys:String>
     <sys:String x:Key="NavCompress">Compress Video</sys:String>
     <sys:String x:Key="NavCutSplit">Cut &amp; Split</sys:String>
     <sys:String x:Key="NavConvert">Format Convert</sys:String>

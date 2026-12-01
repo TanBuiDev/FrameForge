@@ -1,22 +1,23 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="CanvasBgBrush" Color="#F3F5F8" />
-    <SolidColorBrush x:Key="SidebarBgBrush" Color="#EAECEF" />
+    <SolidColorBrush x:Key="CanvasBgBrush" Color="#F4F1EA" />
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="#EAE6DC" />
     <SolidColorBrush x:Key="SurfaceBgBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SurfaceSecondaryBgBrush" Color="#F8FAFC" />
-    <SolidColorBrush x:Key="HoverBgBrush" Color="#E5E9F0" />
-    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E2E8F0" />
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="SurfaceSecondaryBgBrush" Color="#F9F7F2" />
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#E3DFD4" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#D9D5CC" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#C2BDB1" />
 
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#475569" />
-    <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#191923" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5B5966" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#747280" />
 
-    <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="#1D4ED8" />
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="#1E40AF" />
-    <SolidColorBrush x:Key="AccentSoftBgBrush" Color="#EFF6FF" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#3E5420" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#324419" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#273513" />
+    <SolidColorBrush x:Key="AccentSoftBgBrush" Color="#EEF3E6" />
     <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BrandSecondaryAccentBrush" Color="#5942AA" />
 
     <SolidColorBrush x:Key="SuccessBrush" Color="#15803D" />
     <SolidColorBrush x:Key="SuccessSoftBgBrush" Color="#F0FDF4" />

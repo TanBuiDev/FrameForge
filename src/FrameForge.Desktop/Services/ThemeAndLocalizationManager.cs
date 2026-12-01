@@ -7,6 +7,7 @@ namespace FrameForge.Desktop.Services;
 public static class ThemeAndLocalizationManager
 {
     private const string ThemePrefix = "DesignSystem/Tokens/Colors.";
+    private const string BrandMarkPrefix = "DesignSystem/Brand/BrandMark.";
     private const string LangPrefix = "Localization/Strings.";
 
     public static void ApplyTheme(ThemePreference preference)
@@ -20,11 +21,16 @@ public static class ThemeAndLocalizationManager
             _ => IsSystemDarkMode()
         };
 
-        string uri = useDark
+        string colorUri = useDark
             ? "DesignSystem/Tokens/Colors.Dark.xaml"
             : "DesignSystem/Tokens/Colors.Light.xaml";
 
-        ReplaceMergedDictionary(ThemePrefix, new Uri(uri, UriKind.Relative));
+        string markUri = useDark
+            ? "DesignSystem/Brand/BrandMark.Dark.xaml"
+            : "DesignSystem/Brand/BrandMark.Light.xaml";
+
+        ReplaceMergedDictionary(ThemePrefix, new Uri(colorUri, UriKind.Relative));
+        ReplaceMergedDictionary(BrandMarkPrefix, new Uri(markUri, UriKind.Relative));
     }
 
     public static void ApplyLanguage(LanguagePreference language)
