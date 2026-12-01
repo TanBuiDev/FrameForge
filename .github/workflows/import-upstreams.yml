@@ -1,0 +1,32 @@
+name: Import pinned upstream subtrees
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-upstreams.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: frameforge-upstream-import-main
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          submodules: false
+      - name: Configure commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Import and verify all pinned snapshots
+        shell: pwsh
+        run: |
+          ./scripts/Import-Upstreams.ps1 -Push
+          ./scripts/Verify-Upstreams.ps1

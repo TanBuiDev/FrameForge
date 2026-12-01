@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "upstreams": [
+    {
+      "name": "subtitleedit",
+      "prefix": "third_party/subtitleedit",
+      "url": "https://github.com/SubtitleEdit/subtitleedit.git",
+      "branch": "main",
+      "commit": "09b643fffe7e0374a739972d4048261fd1bd2969",
+      "tree": "e4d57277c031b2a032602a6aac5873ffccd53e08",
+      "license": "MIT",
+      "blobBytes": 76783213,
+      "gitlinks": []
+    },
+    {
+      "name": "whisper.net",
+      "prefix": "third_party/whisper.net",
+      "url": "https://github.com/sandrohanea/whisper.net.git",
+      "branch": "main",
+      "commit": "647a00bc5ece0328906b3c086f8245535778818d",
+      "tree": "41fe36922d92672b6827a58a4b4766c83730bbdd",
+      "license": "MIT",
+      "blobBytes": 19989625,
+      "gitlinks": [
+        "whisper.cpp"
+      ]
+    },
+    {
+      "name": "ab-av1",
+      "prefix": "third_party/ab-av1",
+      "url": "https://github.com/alexheretic/ab-av1.git",
+      "branch": "main",
+      "commit": "c22b34fa0c33c5f97b8f26f5c52d4125e09f5a7f",
+      "tree": "27c8e1b50331ee12960995ff2686e457a2e89be8",
+      "license": "MIT",
+      "blobBytes": 278925,
+      "gitlinks": []
+    },
+    {
+      "name": "vmaf",
+      "prefix": "third_party/vmaf",
+      "url": "https://github.com/Netflix/vmaf.git",
+      "branch": "master",
+      "commit": "69c81c9f5d21a2dbc272d80bb0ddbe3dc6b94a06",
+      "tree": "4a9c43c814c72263cb0a1115174f59913b667a39",
+      "license": "BSD+Patent (see upstream LICENSE)",
+      "blobBytes": 32260058,
+      "gitlinks": [
+        "libvmaf/subprojects/pthread-win32"
+      ]
+    },
+    {
+      "name": "lossless-cut",
+      "prefix": "third_party/lossless-cut",
+      "url": "https://github.com/mifi/lossless-cut.git",
+      "branch": "master",
+      "commit": "a30b05393768002f52a14b02fa8da374471c25a0",
+      "tree": "2272eb6f3c018638eb4595cac7091671d5cb063a",
+      "license": "GPL-2.0 (see upstream LICENSE)",
+      "blobBytes": 10146637,
+      "gitlinks": []
+    },
+    {
+      "name": "video2x",
+      "prefix": "third_party/video2x",
+      "url": "https://github.com/k4yt3x/video2x.git",
+      "branch": "master",
+      "commit": "7db9c18d6278bbad9c3eda0e4e4ae210f9a688eb",
+      "tree": "5bbe06d3059a9d3a49c2d9a68b239e34cf80d3e4",
+      "license": "AGPL-3.0",
+      "blobBytes": 603397430,
+      "gitlinks": [
+        "third_party/boost",
+        "third_party/librealcugan_ncnn_vulkan",
+        "third_party/librealesrgan_ncnn_vulkan",
+        "third_party/librife_ncnn_vulkan",
+        "third_party/ncnn",
+        "third_party/spdlog"
+      ]
+    }
+  ]
+}
