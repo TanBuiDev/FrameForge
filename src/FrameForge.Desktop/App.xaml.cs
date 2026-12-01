@@ -1,5 +1,6 @@
 using System.Windows;
 using FrameForge.Application.Abstractions;
+using FrameForge.Application.Editing;
 using FrameForge.Application.Planning;
 using FrameForge.Application.Queue;
 using FrameForge.Application.Services;
@@ -9,6 +10,7 @@ using FrameForge.Infrastructure.Logging;
 using FrameForge.Infrastructure.Processes;
 using FrameForge.Infrastructure.Storage;
 using FrameForge.Infrastructure.System;
+using FrameForge.Multimedia.Editing;
 using FrameForge.Multimedia.Execution;
 using FrameForge.Multimedia.Hardware;
 using FrameForge.Multimedia.Parsing;
@@ -95,6 +97,16 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IEncoderDetectionService, EncoderDetectionService>();
         services.AddSingleton<IFFmpegService, FFmpegService>();
         services.AddSingleton<IOutputValidator, OutputValidator>();
+        services.AddSingleton<IEditingProbeService, EditingProbeService>();
+        services.AddSingleton<ISegmentValidationService, SegmentValidationService>();
+        services.AddSingleton<IDetectionService, DetectionService>();
+        services.AddSingleton(new EditingCommandFactory
+        {
+            BuildLosslessCut = EditingCommandBuilder.BuildLosslessCutArguments,
+            BuildHybridLeading = EditingCommandBuilder.BuildHybridLeadingPartArguments,
+            BuildConcatStdin = EditingCommandBuilder.BuildConcatStdinArguments,
+            BuildConcatManifest = EditingCommandBuilder.BuildConcatManifestText
+        });
 
         // Application
         services.AddSingleton<CompressionPlanner>();
@@ -102,10 +114,13 @@ public partial class App : System.Windows.Application
         services.AddSingleton<SettingsService>();
         services.AddSingleton<HistoryService>();
         services.AddSingleton<JobExecutionService>();
+        services.AddSingleton<SplitExecutionService>();
+        services.AddSingleton<ConcatExecutionService>();
         services.AddSingleton<QueueManager>();
 
         // ViewModels
         services.AddSingleton<CompressViewModel>();
+        services.AddSingleton<CutSplitViewModel>();
         services.AddSingleton<ConvertViewModel>();
         services.AddSingleton<QueueViewModel>();
         services.AddSingleton<HistoryViewModel>();

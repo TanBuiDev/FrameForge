@@ -15,7 +15,38 @@ public enum JobStatus
 public enum JobType
 {
     Compress,
-    Convert
+    Convert,
+    Split,
+    Concat
+}
+
+public enum SplitMethod
+{
+    Manual,
+    ByFileSize,
+    ByDuration,
+    ByCount,
+    ByChapters,
+    BySceneChanges,
+    BySilence,
+    ByBlackFrames,
+    ByKeyframes
+}
+
+public enum SplitProcessingMode
+{
+    Lossless,
+    Smart,
+    CompressAndSplit,
+    ExactReencode,
+    HybridSmartCutExperimental
+}
+
+public enum OverflowPolicy
+{
+    FailIfExceeds,
+    ResplitAtKeyframes,
+    ResplitOrReencodeSmart
 }
 
 public enum CompressionMode

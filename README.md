@@ -12,6 +12,11 @@
 - **Tăng tốc phần cứng có xác minh thực tế:** Tự động chạy probe encode 1-frame thực tế trên máy cho **NVIDIA NVENC**, **Intel Quick Sync (QSV)**, **AMD AMF** và **CPU (`libx264`, `libx265`, `libsvtav1`)**; tự động fallback sang CPU nếu GPU gặp lỗi.
 - **Chuyển đổi định dạng & Smart Remux:** Hỗ trợ MP4, MKV, WebM, MOV (H.264, H.265, AV1), tự nhận diện khả năng **Stream Copy (Remux)** không encode lại và kiểm tra tương thích container/codec.
 - **Hàng đợi xử lý & Lịch sử cục bộ:** Xử lý nhiều video tuần tự hoặc song song cấu hình được; lưu lịch sử metadata cục bộ (không lưu file video).
+- **Cắt, Chia & Ghép Video (Smart Cut & Split):**
+  - Cắt thủ công (In/Out, timecode `HH:mm:ss.fff`, giữ hoặc đảo vùng chọn để loại bỏ đoạn không mong muốn).
+  - Chia tự động theo **dung lượng (MB thập phân, mặc định `< 20.000.000 bytes`)**, **thời lượng**, **số phần (N)**, **Chapter**, **Keyframe**, hoặc dò **chuyển cảnh / đoạn im lặng / màn hình đen**.
+  - Chế độ **Lossless (Stream Copy)**, **Smart** (ưu tiên copy, tự chia tại keyframe hoặc nén riêng đoạn có GOP quá lớn để đạt giới hạn MB), **Compress & Split**, **Exact Re-encode** và **Hybrid Smart Cut (Experimental)**.
+  - Ghép nhiều video (**Concat Stream Copy** hoặc tự chuẩn hóa nếu khác codec/độ phân giải) kèm kiểm tra tương thích trước khi chạy, chọn track video/âm thanh/phụ đề, xuất **Manifest JSON** và **EDL JSON/CSV**.
 - **An toàn tuyệt đối cho dữ liệu & hệ thống:**
   - Không bao giờ ghi đè hay chỉnh sửa video gốc.
   - Quản lý tiến trình con bằng **Win32 Job Object** (`KILL_ON_JOB_CLOSE`) — không bao giờ để lại tiến trình FFmpeg mồ côi.
@@ -56,7 +61,9 @@ dotnet publish src/FrameForge.Desktop/FrameForge.Desktop.csproj -c Release -r wi
 - [Hệ thống thiết kế UI/UX (DESIGN_SYSTEM.md)](docs/DESIGN_SYSTEM.md)
 - [Động cơ FFmpeg & Thuật toán nén (FFMPEG_ENGINE.md)](docs/FFMPEG_ENGINE.md)
 - [Hướng dẫn sử dụng (USER_GUIDE.md)](docs/USER_GUIDE.md)
+- [Kiến trúc & Thuật toán Cắt/Chia/Ghép (SMART_CUT_SPLIT.md)](docs/SMART_CUT_SPLIT.md)
 - [Báo cáo kiểm thử & Đo hiệu năng (TEST_REPORT.md)](docs/TEST_REPORT.md)
+- [Báo cáo kiểm thử Smart Cut & Split (SMART_CUT_SPLIT_TEST_REPORT.md)](docs/SMART_CUT_SPLIT_TEST_REPORT.md)
 
 ---
 

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using FrameForge.Application.Editing;
 using FrameForge.Application.Services;
 using FrameForge.Domain.Entities;
 using FrameForge.Domain.Enums;
@@ -8,15 +9,31 @@ namespace FrameForge.Application.Queue;
 public sealed class QueueJobItem
 {
     public Guid Id { get; init; } = Guid.NewGuid();
+    public JobType Type { get; init; } = JobType.Compress;
     public required string InputFilePath { get; init; }
-    public string FileName => Path.GetFileName(InputFilePath);
+    public string FileName => Type == JobType.Concat && ConcatRequest is not null
+        ? $"Ghép {ConcatRequest.InputPaths.Count} video ({ConcatRequest.OutputFileName})"
+        : Path.GetFileName(InputFilePath);
     public MediaInfo? SourceInfo { get; set; }
-    public required CompressionPreset Preset { get; set; }
+    public CompressionPreset? Preset { get; set; }
+    public SplitRequest? SplitRequest { get; init; }
+    public ConcatRequest? ConcatRequest { get; init; }
+    public string DisplayPresetName => Type switch
+    {
+        JobType.Split when SplitRequest is not null => $"Cắt & Chia ({SplitRequest.Method} • {SplitRequest.ProcessingMode})",
+        JobType.Concat => "Ghép nhiều video",
+        _ => Preset?.Name ?? "Custom"
+    };
     public string? CustomOutputDirectory { get; set; }
     public JobStatus Status { get; set; } = JobStatus.Pending;
     public string StatusMessage { get; set; } = "Đang chờ";
     public EncodingProgress? Progress { get; set; }
     public JobExecutionResult? Result { get; set; }
+    public SplitJobResult? SplitResult { get; set; }
+    public ConcatJobResult? ConcatResult { get; set; }
+    public string? PrimaryOutputPath => Result?.OutputFilePath
+        ?? SplitResult?.Outputs.FirstOrDefault()?.OutputPath
+        ?? ConcatResult?.OutputFilePath;
     public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
 }
 
@@ -24,6 +41,8 @@ public sealed class QueueManager
 {
     private readonly JobExecutionService _executionService;
     private readonly SettingsService _settingsService;
+    private readonly SplitExecutionService? _splitService;
+    private readonly ConcatExecutionService? _concatService;
     private readonly List<QueueJobItem> _items = [];
     private readonly ConcurrentDictionary<Guid, CancellationTokenSource> _activeCts = new();
     private readonly Lock _listLock = new();
@@ -32,10 +51,16 @@ public sealed class QueueManager
     public event Action<QueueJobItem>? JobUpdated;
     public event Action? QueueChanged;
 
-    public QueueManager(JobExecutionService executionService, SettingsService settingsService)
+    public QueueManager(
+        JobExecutionService executionService,
+        SettingsService settingsService,
+        SplitExecutionService? splitService = null,
+        ConcatExecutionService? concatService = null)
     {
         _executionService = executionService;
         _settingsService = settingsService;
+        _splitService = splitService;
+        _concatService = concatService;
     }
 
     public IReadOnlyList<QueueJobItem> GetSnapshot()
@@ -52,10 +77,53 @@ public sealed class QueueManager
     {
         var item = new QueueJobItem
         {
+            Type = JobType.Compress,
             InputFilePath = inputFilePath,
             Preset = preset,
             SourceInfo = preProbedInfo,
             CustomOutputDirectory = customOutputDir,
+            Status = JobStatus.Pending,
+            StatusMessage = "Đang chờ"
+        };
+
+        lock (_listLock)
+        {
+            _items.Add(item);
+        }
+
+        QueueChanged?.Invoke();
+        return item;
+    }
+
+    public QueueJobItem EnqueueSplit(SplitRequest request)
+    {
+        var item = new QueueJobItem
+        {
+            Type = JobType.Split,
+            InputFilePath = request.SourcePath,
+            SplitRequest = request,
+            CustomOutputDirectory = request.OutputDirectory,
+            Status = JobStatus.Pending,
+            StatusMessage = "Đang chờ"
+        };
+
+        lock (_listLock)
+        {
+            _items.Add(item);
+        }
+
+        QueueChanged?.Invoke();
+        return item;
+    }
+
+    public QueueJobItem EnqueueConcat(ConcatRequest request)
+    {
+        var item = new QueueJobItem
+        {
+            Type = JobType.Concat,
+            InputFilePath = request.InputPaths.FirstOrDefault() ?? string.Empty,
+            ConcatRequest = request,
+            CustomOutputDirectory = request.OutputDirectory,
             Status = JobStatus.Pending,
             StatusMessage = "Đang chờ"
         };
@@ -107,7 +175,7 @@ public sealed class QueueManager
     {
         lock (_listLock)
         {
-            foreach (var item in _items.Where(j => j.Status == JobStatus.Pending))
+            foreach (var item in _items.Where(j => j.Status == JobStatus.Pending && j.Type is JobType.Compress or JobType.Convert))
             {
                 item.Preset = preset;
             }
@@ -225,32 +293,75 @@ public sealed class QueueManager
                         try
                         {
                             var latestSettings = await _settingsService.LoadAsync().ConfigureAwait(false);
-                            var progress = new Progress<EncodingProgress>(p =>
+                            if (job.Type == JobType.Split && job.SplitRequest is not null && _splitService is not null)
                             {
-                                job.Progress = p;
+                                job.Status = JobStatus.Compressing;
+                                job.StatusMessage = "Đang cắt/chia video...";
                                 JobUpdated?.Invoke(job);
-                            });
 
-                            var result = await _executionService.ExecuteAsync(
-                                job.InputFilePath,
-                                job.Preset,
-                                latestSettings,
-                                job.SourceInfo,
-                                job.CustomOutputDirectory,
-                                progress,
-                                (status, msg) =>
+                                var splitProgress = new Progress<(double Percent, string Status)>(p =>
                                 {
-                                    job.Status = status;
-                                    if (!string.IsNullOrWhiteSpace(msg)) job.StatusMessage = msg;
+                                    job.Progress = new EncodingProgress { Percentage = p.Percent, Stage = JobStatus.Compressing };
+                                    job.StatusMessage = p.Status;
                                     JobUpdated?.Invoke(job);
-                                },
-                                cts.Token).ConfigureAwait(false);
+                                });
 
-                            job.Result = result;
-                            job.Status = result.FinalStatus;
-                            if (result.FinalStatus == JobStatus.Failed && !string.IsNullOrWhiteSpace(result.ErrorMessage))
+                                var sRes = await _splitService.ExecuteAsync(job.SplitRequest, latestSettings, splitProgress, cts.Token).ConfigureAwait(false);
+                                job.SplitResult = sRes;
+                                job.Status = sRes.FinalStatus;
+                                job.StatusMessage = sRes.FinalStatus == JobStatus.Completed
+                                    ? $"Hoàn thành {sRes.Outputs.Count} phần"
+                                    : (sRes.ErrorMessage ?? "Thất bại");
+                            }
+                            else if (job.Type == JobType.Concat && job.ConcatRequest is not null && _concatService is not null)
                             {
-                                job.StatusMessage = result.ErrorMessage;
+                                job.Status = JobStatus.Compressing;
+                                job.StatusMessage = "Đang ghép video...";
+                                JobUpdated?.Invoke(job);
+
+                                var concatProgress = new Progress<(double Percent, string Status)>(p =>
+                                {
+                                    job.Progress = new EncodingProgress { Percentage = p.Percent, Stage = JobStatus.Compressing };
+                                    job.StatusMessage = p.Status;
+                                    JobUpdated?.Invoke(job);
+                                });
+
+                                var cRes = await _concatService.ExecuteAsync(job.ConcatRequest, latestSettings, concatProgress, cts.Token).ConfigureAwait(false);
+                                job.ConcatResult = cRes;
+                                job.Status = cRes.FinalStatus;
+                                job.StatusMessage = cRes.FinalStatus == JobStatus.Completed
+                                    ? "Ghép video hoàn tất"
+                                    : (cRes.ErrorMessage ?? "Thất bại");
+                            }
+                            else if (job.Preset is not null)
+                            {
+                                var progress = new Progress<EncodingProgress>(p =>
+                                {
+                                    job.Progress = p;
+                                    JobUpdated?.Invoke(job);
+                                });
+
+                                var result = await _executionService.ExecuteAsync(
+                                    job.InputFilePath,
+                                    job.Preset,
+                                    latestSettings,
+                                    job.SourceInfo,
+                                    job.CustomOutputDirectory,
+                                    progress,
+                                    (status, msg) =>
+                                    {
+                                        job.Status = status;
+                                        if (!string.IsNullOrWhiteSpace(msg)) job.StatusMessage = msg;
+                                        JobUpdated?.Invoke(job);
+                                    },
+                                    cts.Token).ConfigureAwait(false);
+
+                                job.Result = result;
+                                job.Status = result.FinalStatus;
+                                if (result.FinalStatus == JobStatus.Failed && !string.IsNullOrWhiteSpace(result.ErrorMessage))
+                                {
+                                    job.StatusMessage = result.ErrorMessage;
+                                }
                             }
                             JobUpdated?.Invoke(job);
                         }

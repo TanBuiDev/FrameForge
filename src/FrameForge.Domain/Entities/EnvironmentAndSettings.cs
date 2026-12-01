@@ -27,6 +27,8 @@ public sealed record HistoryEntry
     public required string InputFileName { get; init; }
     public required string InputFilePath { get; init; }
     public string? OutputFilePath { get; init; }
+    public IReadOnlyList<string>? OutputFilePaths { get; init; }
+    public string? ManifestFilePath { get; init; }
     public long OriginalSizeBytes { get; init; }
     public long OutputSizeBytes { get; init; }
     public double ReductionPercent => OriginalSizeBytes > 0

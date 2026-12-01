@@ -3,6 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <sys:String x:Key="AppTitle">FrameForge</sys:String>
     <sys:String x:Key="NavCompress">Compress Video</sys:String>
+    <sys:String x:Key="NavCutSplit">Cut &amp; Split</sys:String>
     <sys:String x:Key="NavConvert">Format Convert</sys:String>
     <sys:String x:Key="NavQueue">Queue</sys:String>
     <sys:String x:Key="NavHistory">History</sys:String>
@@ -36,4 +37,6 @@
     <sys:String x:Key="QueueHeader">Processing Queue</sys:String>
     <sys:String x:Key="HistoryHeader">Local Processing History</sys:String>
     <sys:String x:Key="SettingsHeader">Application Settings</sys:String>
+    <sys:String x:Key="CutSplitHeader">Cut, Split &amp; Merge Video</sys:String>
+    <sys:String x:Key="CutSplitSubtitle">Manual trim, split by size/duration/count, scene/silence/chapter detection, and lossless or smart-reencoded video merging.</sys:String>
 </ResourceDictionary>

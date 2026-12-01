@@ -65,11 +65,11 @@ public sealed partial class QueueViewModel : ObservableObject
             {
                 Id = j.Id,
                 FileName = j.FileName,
-                PresetName = j.Preset.Name,
+                PresetName = j.DisplayPresetName,
                 Status = j.Status,
                 StatusMessage = j.StatusMessage,
                 ProgressPercent = j.Progress?.Percentage ?? (j.Status == JobStatus.Completed ? 100 : 0),
-                OutputFilePath = j.Result?.OutputFilePath
+                OutputFilePath = j.PrimaryOutputPath
             });
         }
         IsRunning = _queueManager.HasActiveJobs;
@@ -85,9 +85,9 @@ public sealed partial class QueueViewModel : ObservableObject
         }
         row.Status = job.Status;
         row.StatusMessage = job.StatusMessage;
-        row.PresetName = job.Preset.Name;
+        row.PresetName = job.DisplayPresetName;
         row.ProgressPercent = job.Progress?.Percentage ?? (job.Status == JobStatus.Completed ? 100 : 0);
-        row.OutputFilePath = job.Result?.OutputFilePath;
+        row.OutputFilePath = job.PrimaryOutputPath;
         IsRunning = _queueManager.HasActiveJobs;
     }
 

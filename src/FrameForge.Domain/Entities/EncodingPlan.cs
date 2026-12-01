@@ -36,6 +36,8 @@ public sealed record EncodingPlan
     public IReadOnlyList<string> Recommendations { get; init; } = [];
     public int AttemptNumber { get; init; } = 1;
     public int MaxAttempts { get; init; } = 3;
+    public TimeSpan? SourceStart { get; init; }
+    public TimeSpan? SourceDuration { get; init; }
 }
 
 public sealed record EncodingProgress

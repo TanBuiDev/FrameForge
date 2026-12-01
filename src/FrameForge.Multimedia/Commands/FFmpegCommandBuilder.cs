@@ -17,9 +17,23 @@ public static class FFmpegCommandBuilder
             "-hide_banner",
             "-loglevel", "error",
             "-progress", "pipe:1",
-            "-nostats",
-            "-i", plan.InputFilePath
+            "-nostats"
         };
+
+        if (plan.SourceStart is { Ticks: > 0 })
+        {
+            args.Add("-ss");
+            args.Add(plan.SourceStart.Value.TotalSeconds.ToString("0.######", CultureInfo.InvariantCulture));
+        }
+
+        args.Add("-i");
+        args.Add(plan.InputFilePath);
+
+        if (plan.SourceDuration is { Ticks: > 0 })
+        {
+            args.Add("-t");
+            args.Add(plan.SourceDuration.Value.TotalSeconds.ToString("0.######", CultureInfo.InvariantCulture));
+        }
 
         AppendVideoFilterAndFps(args, plan);
         AppendVideoCodecAndRateControl(args, plan, passNumber: 1);
@@ -42,9 +56,23 @@ public static class FFmpegCommandBuilder
             "-hide_banner",
             "-loglevel", "error",
             "-progress", "pipe:1",
-            "-nostats",
-            "-i", plan.InputFilePath
+            "-nostats"
         };
+
+        if (plan.SourceStart is { Ticks: > 0 })
+        {
+            args.Add("-ss");
+            args.Add(plan.SourceStart.Value.TotalSeconds.ToString("0.######", CultureInfo.InvariantCulture));
+        }
+
+        args.Add("-i");
+        args.Add(plan.InputFilePath);
+
+        if (plan.SourceDuration is { Ticks: > 0 })
+        {
+            args.Add("-t");
+            args.Add(plan.SourceDuration.Value.TotalSeconds.ToString("0.######", CultureInfo.InvariantCulture));
+        }
 
         if (plan.UseStreamCopy)
         {

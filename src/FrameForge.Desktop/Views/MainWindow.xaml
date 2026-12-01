@@ -52,6 +52,10 @@
                         <TextBlock Text="{DynamicResource NavCompress}" />
                     </RadioButton>
                     <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="CutSplit">
+                        <TextBlock Text="{DynamicResource NavCutSplit}" />
+                    </RadioButton>
+                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Convert">
                         <TextBlock Text="{DynamicResource NavConvert}" />
                     </RadioButton>

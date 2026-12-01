@@ -36,3 +36,16 @@ Mở mục **Cài đặt** để:
 - Đổi **Chủ đề (System / Light / Dark)** và **Ngôn ngữ (Tiếng Việt / English)** ngay lập tức.
 - Xem bảng xác minh thực tế các bộ mã hóa phần cứng (`NVENC`, `QSV`, `AMF`, `CPU`).
 - Đổi thư mục xuất mặc định hoặc giữ nguyên mặc định **cùng thư mục với video gốc**.
+
+## 6. Cắt, Chia & Ghép Video (Tab `Cắt & Chia`)
+
+1. Chọn mục **Cắt & Chia** ở Sidebar và kéo thả video vào vùng nhận tệp (hoặc thả nhiều video để thêm vào danh sách ghép).
+2. **Xem trước & Đánh dấu:** Dùng thanh tua, nút **Đặt In (I)** / **Đặt Out (O)**, **Chia tại playhead (S)**, **+ Marker (M)**, **Đảo vùng chọn** (để xóa các đoạn đã chọn), **Undo/Redo (`Ctrl+Z`/`Ctrl+Y`)**, hoặc xuất/nhập **EDL JSON/CSV**.
+3. **Chia tự động:** Chọn phương thức (`ByFileSize`, `ByDuration`, `ByCount`, `ByChapters`, `ByKeyframes`, hoặc chạy dò `BySceneChanges` / `BySilence` / `ByBlackFrames`) và chế độ xử lý (`Smart` mặc định cho giới hạn MB, `Lossless`, `CompressAndSplit`, `ExactReencode`).
+4. **Chọn Track & Xuất:** Mở rộng **Chọn Track Video / Âm thanh / Phụ đề** nếu muốn giữ/bỏ track cụ thể, sau đó bấm **Xuất các đoạn** hoặc **Thêm vào hàng đợi**. Kết quả kèm **Manifest JSON** chi tiết.
+5. **Ghép nhiều video:** Mở rộng **Ghép nhiều video (Concat / Merge)**, sắp xếp thứ tự, bấm **Kiểm tra tương thích** để kiểm tra trước khi ghép bằng Stream Copy hoặc bật tự động chuẩn hóa nếu khác codec/độ phân giải.
+
+Mở mục **Cài đặt** để:
+- Đổi **Chủ đề (System / Light / Dark)** và **Ngôn ngữ (Tiếng Việt / English)** ngay lập tức.
+- Xem bảng xác minh thực tế các bộ mã hóa phần cứng (`NVENC`, `QSV`, `AMF`, `CPU`).
+- Đổi thư mục xuất mặc định hoặc giữ nguyên mặc định **cùng thư mục với video gốc**.

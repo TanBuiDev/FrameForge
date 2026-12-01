@@ -3,6 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <sys:String x:Key="AppTitle">FrameForge</sys:String>
     <sys:String x:Key="NavCompress">Nén video</sys:String>
+    <sys:String x:Key="NavCutSplit">Cắt &amp; Chia</sys:String>
     <sys:String x:Key="NavConvert">Chuyển đổi định dạng</sys:String>
     <sys:String x:Key="NavQueue">Hàng đợi</sys:String>
     <sys:String x:Key="NavHistory">Lịch sử</sys:String>
@@ -36,4 +37,6 @@
     <sys:String x:Key="QueueHeader">Hàng đợi xử lý</sys:String>
     <sys:String x:Key="HistoryHeader">Lịch sử xử lý cục bộ</sys:String>
     <sys:String x:Key="SettingsHeader">Cài đặt ứng dụng</sys:String>
+    <sys:String x:Key="CutSplitHeader">Cắt, Chia &amp; Ghép Video</sys:String>
+    <sys:String x:Key="CutSplitSubtitle">Cắt thủ công, chia theo dung lượng/thời lượng/số phần, phát hiện cảnh/im lặng/chương và ghép nhiều video không giảm chất lượng.</sys:String>
 </ResourceDictionary>

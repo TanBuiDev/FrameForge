@@ -16,6 +16,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ITempFileManager _tempFileManager;
 
     public CompressViewModel CompressVm { get; }
+    public CutSplitViewModel CutSplitVm { get; }
     public ConvertViewModel ConvertVm { get; }
     public QueueViewModel QueueVm { get; }
     public HistoryViewModel HistoryVm { get; }
@@ -34,6 +35,7 @@ public sealed partial class MainViewModel : ObservableObject
         QueueManager queueManager,
         ITempFileManager tempFileManager,
         CompressViewModel compressVm,
+        CutSplitViewModel cutSplitVm,
         ConvertViewModel convertVm,
         QueueViewModel queueVm,
         HistoryViewModel historyVm,
@@ -45,6 +47,7 @@ public sealed partial class MainViewModel : ObservableObject
         _tempFileManager = tempFileManager;
 
         CompressVm = compressVm;
+        CutSplitVm = cutSplitVm;
         ConvertVm = convertVm;
         QueueVm = queueVm;
         HistoryVm = historyVm;
@@ -56,11 +59,12 @@ public sealed partial class MainViewModel : ObservableObject
         SettingsVm.EnvironmentRefreshed += OnEnvironmentRefreshed;
     }
 
-    public bool HasActiveWork => CompressVm.IsProcessing || ConvertVm.IsProcessing || _queueManager.HasActiveJobs;
+    public bool HasActiveWork => CompressVm.IsProcessing || CutSplitVm.IsProcessing || ConvertVm.IsProcessing || _queueManager.HasActiveJobs;
 
     public void CancelAllActiveWork()
     {
         CompressVm.CancelCommand.Execute(null);
+        CutSplitVm.CancelCommand.Execute(null);
         ConvertVm.CancelCommand.Execute(null);
         _queueManager.CancelAll();
     }
@@ -73,6 +77,7 @@ public sealed partial class MainViewModel : ObservableObject
         ThemeAndLocalizationManager.ApplyLanguage(settings.Language);
 
         await CompressVm.InitializeAsync();
+        await CutSplitVm.InitializeAsync();
         await SettingsVm.LoadAsync();
         await HistoryVm.RefreshAsync();
 
@@ -96,6 +101,7 @@ public sealed partial class MainViewModel : ObservableObject
                 ? (hwList.Count > 0 ? $"GPU: {string.Join(", ", hwList)}" : "CPU Software")
                 : "Mở Cài đặt để cấu hình";
             CompressVm.UpdateEnvironment(env);
+            CutSplitVm.UpdateEnvironment(env);
             ConvertVm.UpdateEnvironment(env);
             SettingsVm.UpdateEnvironment(env);
         });
@@ -118,6 +124,7 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedNav = destination;
         CurrentViewModel = destination switch
         {
+            "CutSplit" => CutSplitVm,
             "Convert" => ConvertVm,
             "Queue" => QueueVm,
             "History" => HistoryVm,

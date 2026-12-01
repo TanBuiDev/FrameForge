@@ -43,7 +43,8 @@ public sealed class ProcessRunner : IProcessRunner, IDisposable
         Action<string>? onStdOutLine = null,
         Action<string>? onStdErrLine = null,
         bool allowGracefulQuit = false,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? standardInputText = null)
     {
         var psi = new ProcessStartInfo
         {
@@ -52,7 +53,7 @@ public sealed class ProcessRunner : IProcessRunner, IDisposable
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            RedirectStandardInput = allowGracefulQuit,
+            RedirectStandardInput = allowGracefulQuit || standardInputText is not null,
             StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8
         };
@@ -69,6 +70,14 @@ public sealed class ProcessRunner : IProcessRunner, IDisposable
         }
 
         _jobObject.AssignProcess(process);
+
+        if (standardInputText is not null)
+        {
+            // Write UTF-8 without BOM and close stdin so FFmpeg concat demuxer receives EOF
+            await using var writer = new StreamWriter(process.StandardInput.BaseStream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), leaveOpen: false);
+            await writer.WriteAsync(standardInputText.AsMemory(), cancellationToken).ConfigureAwait(false);
+            await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
+        }
 
         var stdoutBuffer = new StringBuilder();
         var stderrBuffer = new StringBuilder();

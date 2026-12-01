@@ -23,7 +23,8 @@ public interface IProcessRunner
         Action<string>? onStdOutLine = null,
         Action<string>? onStdErrLine = null,
         bool allowGracefulQuit = false,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default,
+        string? standardInputText = null);
 }
 
 public interface IFFmpegLocator
