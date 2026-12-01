@@ -1,0 +1,38 @@
+name: Android Native build
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      BuildConfig:
+        required: true
+        type: string
+        default: "Release"
+
+jobs:
+  native-build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Install Android NDK
+        uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779
+        with:
+          ndk-version: r25c
+
+      - name: Run android build
+        run: |
+          make android BUILD_TYPE=${{ inputs.BuildConfig }}
+          make android ENGINE=parakeet BUILD_TYPE=${{ inputs.BuildConfig }}
+
+      - name: Upload Android Build Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-build
+          path: "runtimes/Whisper.net.Run*/android-*/*"
+          retention-days: 7

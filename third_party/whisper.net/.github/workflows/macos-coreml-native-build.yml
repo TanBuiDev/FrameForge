@@ -1,0 +1,56 @@
+name: MacOs CoreML Native build
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      BuildConfig:
+        required: true
+        type: string
+        default: "Release"
+
+jobs:
+  intel-native-build:
+    runs-on: macos-15-intel
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Run apple coreml build for x64
+        run: |
+          make apple_coreml_x64 BUILD_TYPE=${{ inputs.BuildConfig }}
+
+      - name: Upload Mac Intel Build Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: mac-coreml-intel-build
+          path: |
+            runtimes/Whisper.net.Run*/*/*
+            runtimes/Whisper.net.Runtime*.Metal/**
+          retention-days: 7
+
+  arm-native-build:
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Run apple coreml build for arm
+        run: |
+          make apple_coreml_arm BUILD_TYPE=${{ inputs.BuildConfig }}
+
+      - name: Upload CoreML Mac Arm Build Artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: mac-coreml-arm-build
+          path: |
+            runtimes/Whisper.net.Run*/*/*
+            runtimes/Whisper.net.Runtime*.Metal/**
+          retention-days: 7
