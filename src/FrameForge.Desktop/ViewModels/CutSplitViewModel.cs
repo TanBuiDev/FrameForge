@@ -102,6 +102,13 @@ public sealed partial class CutSplitViewModel : ObservableObject
     [ObservableProperty] private bool _isCustomSizeSelected;
     [ObservableProperty] private string _durationPerPartText = "00:01:00";
     [ObservableProperty] private int _requestedPartCount = 2;
+
+    public bool IsFileSizeMethod => SelectedMethod == SplitMethod.ByFileSize;
+    public bool IsDurationMethod => SelectedMethod == SplitMethod.ByDuration;
+    public bool IsCountMethod => SelectedMethod == SplitMethod.ByCount;
+    public bool IsDetectionMethod => SelectedMethod is SplitMethod.BySceneChanges or SplitMethod.BySilence or SplitMethod.ByBlackFrames;
+    public bool IsManualMethod => SelectedMethod == SplitMethod.Manual;
+    public bool IsPresetRelevant => SelectedProcessingMode != SplitProcessingMode.Lossless;
     [ObservableProperty] private OutputContainer _selectedContainer = OutputContainer.Mp4;
     [ObservableProperty] private CompressionPreset? _selectedCompressPreset;
     [ObservableProperty] private string _customOutputFolder = string.Empty;
@@ -166,6 +173,36 @@ public sealed partial class CutSplitViewModel : ObservableObject
     partial void OnSizePresetChipChanged(string value)
     {
         IsCustomSizeSelected = value == "Custom";
+        _ = AutoRefreshPlanIfApplicableAsync();
+    }
+
+    partial void OnSelectedMethodChanged(SplitMethod value)
+    {
+        OnPropertyChanged(nameof(IsFileSizeMethod));
+        OnPropertyChanged(nameof(IsDurationMethod));
+        OnPropertyChanged(nameof(IsCountMethod));
+        OnPropertyChanged(nameof(IsDetectionMethod));
+        OnPropertyChanged(nameof(IsManualMethod));
+        _ = AutoRefreshPlanIfApplicableAsync();
+    }
+
+    partial void OnSelectedProcessingModeChanged(SplitProcessingMode value)
+    {
+        OnPropertyChanged(nameof(IsPresetRelevant));
+        _ = AutoRefreshPlanIfApplicableAsync();
+    }
+
+    partial void OnCustomMaxMbChanged(double value) => _ = AutoRefreshPlanIfApplicableAsync();
+    partial void OnDurationPerPartTextChanged(string value) => _ = AutoRefreshPlanIfApplicableAsync();
+    partial void OnRequestedPartCountChanged(int value) => _ = AutoRefreshPlanIfApplicableAsync();
+
+    private async Task AutoRefreshPlanIfApplicableAsync()
+    {
+        if (SourceMedia is null || IsBusy || IsProcessing) return;
+        if (SelectedMethod is SplitMethod.Manual or SplitMethod.BySceneChanges or SplitMethod.BySilence or SplitMethod.ByBlackFrames)
+            return;
+
+        await PreviewPlanAsync();
     }
 
     [RelayCommand]

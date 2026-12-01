@@ -138,53 +138,46 @@
                         </StackPanel>
                     </Grid>
 
-                    <!-- Size Presets -->
-                    <TextBlock Text="Giới hạn dung lượng mỗi phần (hệ thập phân: 20 MB = 20,000,000 bytes)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
-                    <WrapPanel Margin="0,0,0,8">
-                        <RadioButton GroupName="SplitSizeChip" Content="&lt; 10 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="10" />
-                        <RadioButton GroupName="SplitSizeChip" Content="&lt; 20 MB" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="20" />
-                        <RadioButton GroupName="SplitSizeChip" Content="&lt; 25 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="25" />
-                        <RadioButton GroupName="SplitSizeChip" Content="&lt; 50 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="50" />
-                        <RadioButton GroupName="SplitSizeChip" Content="&lt; 100 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="100" />
-                        <RadioButton GroupName="SplitSizeChip" Content="Tùy chỉnh (MB)" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="Custom" />
-                    </WrapPanel>
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Visibility="{Binding IsCustomSizeSelected, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Tùy chỉnh (MB)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <TextBox Text="{Binding CustomMaxMb, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                    <!-- Size Presets (only visible for ByFileSize) -->
+                    <StackPanel Visibility="{Binding IsFileSizeMethod, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                        <TextBlock Text="Giới hạn dung lượng mỗi phần (hệ thập phân: 20 MB = 20,000,000 bytes)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
+                        <WrapPanel>
+                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 10 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="10" />
+                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 20 MB" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="20" />
+                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 25 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="25" />
+                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 50 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="50" />
+                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 100 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="100" />
+                            <RadioButton GroupName="SplitSizeChip" Content="Tùy chỉnh (MB)" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="Custom" />
+                        </WrapPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsCustomSizeSelected, Converter={StaticResource BoolToVis}}" Margin="0,2,0,0">
+                            <TextBlock Text="Dung lượng tối đa mỗi phần (MB):" VerticalAlignment="Center" Style="{StaticResource MutedTextStyle}" Margin="0,0,8,0" />
+                            <TextBox Text="{Binding CustomMaxMb, UpdateSourceTrigger=PropertyChanged}" Width="110" Style="{StaticResource ModernTextBoxStyle}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="2">
+                    </StackPanel>
+
+                    <!-- Method-specific Parameters + Optional Compression Preset -->
+                    <WrapPanel Margin="0,0,0,10">
+                        <StackPanel Width="210" Margin="0,0,12,6" Visibility="{Binding IsDurationMethod, Converter={StaticResource BoolToVis}}">
                             <TextBlock Text="Thời lượng/đoạn (HH:mm:ss)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
                             <TextBox Text="{Binding DurationPerPartText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="4">
+                        <StackPanel Width="160" Margin="0,0,12,6" Visibility="{Binding IsCountMethod, Converter={StaticResource BoolToVis}}">
                             <TextBlock Text="Số phần (N)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
                             <TextBox Text="{Binding RequestedPartCount, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
                         </StackPanel>
-                        <StackPanel Grid.Column="6">
+                        <StackPanel Width="250" Margin="0,0,12,6" Visibility="{Binding IsPresetRelevant, Converter={StaticResource BoolToVis}}">
                             <TextBlock Text="Preset (khi nén)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
                             <ComboBox ItemsSource="{Binding AvailablePresets}" SelectedItem="{Binding SelectedCompressPreset}" DisplayMemberPath="Name" Style="{StaticResource ModernComboBoxStyle}" />
                         </StackPanel>
-                    </Grid>
+                    </WrapPanel>
 
-                    <!-- Detection & Output Folder -->
-                    <WrapPanel Margin="0,0,0,10">
+                    <!-- Detection Controls (only visible for Scene/Silence/Black detection) -->
+                    <WrapPanel Margin="0,0,0,10" Visibility="{Binding IsDetectionMethod, Converter={StaticResource BoolToVis}}">
                         <TextBlock Text="Ngưỡng dò:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
                         <TextBox Text="{Binding DetectionThreshold, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="30" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
                         <TextBlock Text="Min (s):" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
                         <TextBox Text="{Binding DetectionMinDuration, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="30" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
-                        <Button Content="Chạy dò cảnh/im lặng/đen" Command="{Binding DetectIntervalsCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Margin="0,0,8,0" />
-                        <Button Content="Tính lại danh sách đoạn" Command="{Binding PreviewPlanCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" />
+                        <Button Content="Chạy dò cảnh/im lặng/đen" Command="{Binding DetectIntervalsCommand}" Style="{StaticResource PrimaryButtonStyle}" Height="30" Margin="0,0,8,0" />
                     </WrapPanel>
 
                     <Grid>
@@ -244,10 +237,10 @@
                                         <TextBlock Grid.Column="3" Text="{Binding EstimatedSizeText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                         <TextBlock Grid.Column="4" Text="{Binding WarningText, Mode=OneWay}" FontSize="11.5" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0" />
                                         <StackPanel Grid.Column="5" Orientation="Horizontal">
-                                            <Button Content="▶" Width="26" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.SeekToSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" ToolTip="Nhảy tới mốc đầu đoạn" />
-                                            <Button Content="↑" Width="26" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
-                                            <Button Content="↓" Width="26" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
-                                            <Button Content="×" Width="26" Height="26" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                            <Button Content="▶" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.SeekToSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" ToolTip="Nhảy tới mốc đầu đoạn" />
+                                            <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                            <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                            <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -339,9 +332,9 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" />
                                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                            <Button Content="↑" Width="26" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
-                                            <Button Content="↓" Width="26" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
-                                            <Button Content="×" Width="26" Height="26" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveConcatFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                            <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
+                                            <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
+                                            <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveConcatFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                                         </StackPanel>
                                     </Grid>
                                 </DataTemplate>
