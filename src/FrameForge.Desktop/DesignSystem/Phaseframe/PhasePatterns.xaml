@@ -1,0 +1,83 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Original editable phase motifs; paint with independent theme brushes. -->
+    <DrawingBrush x:Key="PhaseHeaderPatternBrush" Viewbox="0,0,1200,180" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Fill" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M 0,0 H 1200 V 180 H 0 Z" />
+                <GeometryDrawing Brush="#598C64EF" Geometry="M 700,180 L 900,0 1000,0 800,180 Z" />
+                <GeometryDrawing Brush="#E0332359" Geometry="M 785,180 L 985,0 1050,0 850,180 Z" />
+                <GeometryDrawing Brush="#D4D0F85D" Geometry="M 975,0 L 1060,0 1010,45 925,45 Z" />
+                <GeometryDrawing Brush="#B8332359" Geometry="M 1060,0 L 1200,0 1200,180 865,180 Z" />
+                <GeometryDrawing Brush="#CCD0F85D" Geometry="M 1100,180 L 1200,90 1200,135 1150,180 Z" />
+                <GeometryDrawing Brush="#B38C64EF" Geometry="M 1030,180 L 1200,25 1200,42 1048,180 Z" />
+                <GeometryDrawing Brush="#268C64EF" Geometry="M 900,0 L 926,0 726,180 700,180 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <DrawingBrush x:Key="PhaseImportPatternBrush" Viewbox="0,0,800,360" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Fill" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M 0,0 H 800 V 360 H 0 Z" />
+                <GeometryDrawing Brush="#E6332359" Geometry="M 0,0 L 245,0 0,225 Z" />
+                <GeometryDrawing Brush="#668C64EF" Geometry="M 0,0 L 110,0 0,104 Z" />
+                <GeometryDrawing Brush="#D1D0F85D" Geometry="M 0,122 L 60,66 100,66 0,160 Z" />
+                <GeometryDrawing Brush="#738C64EF" Geometry="M 0,242 L 150,103 185,103 0,276 Z" />
+                <GeometryDrawing Brush="#708C64EF" Geometry="M 800,0 L 800,150 645,296 565,296 800,76 Z" />
+                <GeometryDrawing Brush="#D9332359" Geometry="M 800,210 L 800,360 638,360 Z" />
+                <GeometryDrawing Brush="#D1D0F85D" Geometry="M 800,274 L 800,360 710,360 Z" />
+                <GeometryDrawing Brush="#BF8C64EF" Geometry="M 800,246 L 800,260 690,360 675,360 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <DrawingBrush x:Key="PhaseSidebarPatternBrush" Viewbox="0,0,260,420" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Fill" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M 0,0 H 260 V 420 H 0 Z" />
+                <GeometryDrawing Brush="#298C64EF" Geometry="M 0,420 L 260,180 260,250 75,420 Z" />
+                <GeometryDrawing Brush="#7A332359" Geometry="M 0,420 L 260,250 260,300 90,420 Z" />
+                <GeometryDrawing Brush="#1A8C64EF" Geometry="M 0,420 L 260,325 260,420 Z" />
+                <GeometryDrawing Brush="#738C64EF" Geometry="M 120,420 L 260,292 260,302 132,420 Z" />
+                <GeometryDrawing Brush="#6BD0F85D" Geometry="M 205,420 L 260,369 260,378 215,420 Z" />
+                <GeometryDrawing Brush="#3D8C64EF" Geometry="M 0,345 L 74,277 74,297 0,365 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <DrawingBrush x:Key="PhaseAccentPatternBrush" Viewbox="0,0,360,80" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Fill" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M 0,0 H 360 V 80 H 0 Z" />
+                <GeometryDrawing Brush="#F0332359" Geometry="M 290,80 L 360,14 360,36 314,80 Z" />
+                <GeometryDrawing Brush="#F28C64EF" Geometry="M 322,80 L 360,44 360,52 330,80 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- Theme-neutral faceted glass frame; decorative art, not the product logo. -->
+    <DrawingBrush x:Key="PhaseGlassFrameBrush" Viewbox="0,0,240,220" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Uniform" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M0,0 H240 V220 H0 Z" />
+                <GeometryDrawing Brush="#283D2870" Geometry="M12,177 L133,120 230,164 108,218 Z" />
+                <GeometryDrawing Brush="#504F398B" Geometry="M24,166 L145,109 219,144 99,201 Z" />
+                <GeometryDrawing Geometry="M55,78 L133,32 192,65 192,141 113,188 55,155 Z M77,90 L133,57 170,78 170,128 113,162 77,141 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#D0F85D" />
+                            <GradientStop Offset="0.38" Color="#638575" />
+                            <GradientStop Offset="0.70" Color="#6654AD" />
+                            <GradientStop Offset="1" Color="#C4B0FF" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#996B4BB1" Geometry="M133,32 L152,22 211,55 192,65 Z M192,65 L211,55 211,130 192,141 Z" />
+                <GeometryDrawing Brush="#6859A3C0" Geometry="M55,78 L74,68 152,22 133,32 Z" />
+                <GeometryDrawing Geometry="M55,78 L133,32 192,65 192,141 113,188 55,155 Z M77,90 L133,57 170,78 170,128 113,162 77,141 Z">
+                    <GeometryDrawing.Pen><Pen Brush="#BCE2D7FF" Thickness="1.2" /></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>

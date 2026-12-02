@@ -1,0 +1,210 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Load after existing Controls.xaml and both shared vector dictionaries. -->
+    <Style x:Key="PhasePanelStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PhasePanelGradientBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style x:Key="PhasePatternLayerStyle" TargetType="Border">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style x:Key="PhaseIconPathStyle" TargetType="Path">
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StrokeThickness" Value="1.7" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style x:Key="PhaseOnDarkTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseOnDarkBrush}" />
+    </Style>
+    <Style x:Key="PhaseOnDarkMutedTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseOnDarkMutedBrush}" />
+    </Style>
+    <Style x:Key="PhaseSidebarTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseSidebarTextBrush}" />
+    </Style>
+    <Style x:Key="PhaseSidebarMutedTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseSidebarMutedBrush}" />
+    </Style>
+
+    <Style x:Key="PhasePrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PhasePrimaryGradientBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PhaseSelectionBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
+                            <Border x:Name="FocusRing" Margin="2" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PhaseBrandGraphiteBrush}" Visibility="Collapsed" IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource AccentHoverBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource AccentPressedBrush}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="FocusRing" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.55" /><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PhaseSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
+                            <Border x:Name="FocusRing" Margin="2" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PhaseFocusBrush}" Visibility="Collapsed" IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource HoverBgBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource SurfaceBgBrush}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="FocusRing" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.55" /><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PhaseChoiceRadioStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceSecondaryBgBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
+                            <Border x:Name="FocusRing" Margin="2" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PhaseFocusBrush}" Visibility="Collapsed" IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource HoverBgBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource HoverBgBrush}" /></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource AccentSoftBgBrush}" /><Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource PhaseSelectionBorderBrush}" /><Setter Property="Foreground" Value="{DynamicResource PhaseSelectionTextBrush}" /><Setter Property="FontWeight" Value="Bold" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="FocusRing" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.55" /><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PhaseNavRadioStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseSidebarTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PhaseSidebarGradientBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PhaseSidebarBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" />
+                            <Border x:Name="FocusRing" Margin="2" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PhaseControlFocusOnDarkBrush}" Visibility="Collapsed" IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource PhaseSidebarHoverBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource PhaseSidebarHoverBrush}" /></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chrome" Property="Background" Value="{DynamicResource PhasePrimaryGradientBrush}" /><Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource PhaseBrandCitronBrush}" /><Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" /><Setter Property="FontWeight" Value="Bold" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="FocusRing" Property="Visibility" Value="Visible" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.55" /><Setter Property="Foreground" Value="{DynamicResource PhaseSidebarMutedBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PhaseIconButtonStyle" TargetType="Button" BasedOn="{StaticResource PhaseSecondaryButtonStyle}">
+        <Setter Property="MinWidth" Value="36" /><Setter Property="Padding" Value="8" />
+    </Style>
+    <Style x:Key="PhaseTimelineSegmentStyle" TargetType="RadioButton" BasedOn="{StaticResource PhaseChoiceRadioStyle}">
+        <Setter Property="Background" Value="{DynamicResource PhaseSegmentFillBrush}" /><Setter Property="Foreground" Value="{DynamicResource PhaseSegmentTextBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource PhaseSegmentBorderBrush}" />
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="RadioButton">
+                <Border x:Name="Segment" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8,6">
+                    <ContentPresenter RecognizesAccessKey="True" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Segment" Property="BorderBrush" Value="{DynamicResource PhaseSegmentSelectedBorderBrush}" /></Trigger>
+                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Segment" Property="Background" Value="{DynamicResource PhaseSegmentSelectedFillBrush}" /><Setter TargetName="Segment" Property="BorderBrush" Value="{DynamicResource PhaseSegmentSelectedBorderBrush}" /><Setter TargetName="Segment" Property="BorderThickness" Value="2" /></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Segment" Property="BorderThickness" Value="2" /><Setter TargetName="Segment" Property="BorderBrush" Value="{DynamicResource PhaseControlFocusOnDarkBrush}" /></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Segment" Property="Opacity" Value=".55" /></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="PhaseDropSurfaceStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="12" /><Setter Property="Background" Value="{DynamicResource PhaseImportGradientBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource PhaseHeroBorderBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="MinHeight" Value="180" />
+    </Style>
+    <Style x:Key="PhaseTimelineSurfaceStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="10" /><Setter Property="Background" Value="{DynamicResource PhaseTimelineBgBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource PhaseTimelineGridBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="10" />
+    </Style>
+    <Style x:Key="PhaseInputStyle" TargetType="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="Background" Value="{DynamicResource PhaseInputBgBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" /><Setter Property="Padding" Value="9,6" /><Setter Property="MinHeight" Value="36" /><Setter Property="VerticalContentAlignment" Value="Center" />
+        <Style.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource PhaseFocusBrush}" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /><Setter Property="Background" Value="{DynamicResource PhaseDisabledBgBrush}" /></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="PhaseComboStyle" TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="Background" Value="{DynamicResource PhaseInputBgBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" /><Setter Property="MinHeight" Value="36" /><Setter Property="Padding" Value="8,5" />
+        <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource PhaseFocusBrush}" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="PhaseCheckStyle" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="MinHeight" Value="30" />
+        <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource PhaseDisabledTextBrush}" /></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="PhaseProgressStyle" TargetType="ProgressBar">
+        <Setter Property="Foreground" Value="{DynamicResource PhaseProgressGradientBrush}" /><Setter Property="Background" Value="{DynamicResource PhaseTrackBrush}" /><Setter Property="Height" Value="8" />
+    </Style>
+    <Style x:Key="PhasePageHeadingStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" /><Setter Property="FontSize" Value="26" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /><Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="PhaseSectionHeadingStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" /><Setter Property="FontSize" Value="16" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="PhaseTimecodeStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" /><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource PhaseOnDarkBrush}" />
+    </Style>
+</ResourceDictionary>
