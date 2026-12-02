@@ -14,3 +14,10 @@
 - Support Light, Dark and System themes, live switching, Vietnamese/English, keyboard accessibility and DPI scaling. Use DynamicResource for theme brushes; never use a flattened UI screenshot as a runtime background.
 - Keep the existing FrameForge brand, use real bound data and commands, avoid fabricated project/analytics/Pro features, and respect reduced motion. Build and test locally on Windows.
 - Work on main only for maintainer-requested implementation; do not create branches, PRs, forks, worktrees or GitHub Actions without explicit authorization. Never force push or discard user changes.
+
+## Implementation-only gate (approved UI direction)
+
+- The visual direction is finalized. This task is software implementation, not image creation or concept exploration. Do not invoke image-generation/editing tools, generate new mockups, wallpapers, illustrations, screenshots by AI, or propose new visual directions. Do not regenerate the existing asset pack.
+- Use the checked-in native XAML resources and SVG references under `src/FrameForge.Desktop/DesignSystem/Phaseframe/`. If a decoration needs adjustment, edit existing XAML geometry/brushes directly. Do not add raster assets or remote asset dependencies for this task.
+- Inspect the current checkout and immediately implement real XAML/C# changes following the UI implementation contract; preserve existing commands, bindings and business logic. Do not stop after analysis, a plan, design assets or documentation.
+- Completion requires actual application code changes, local Windows build/test evidence and verification of Light/Dark/System switching. Real screenshots captured from the running WPF app are allowed as test evidence; AI-generated screenshots are not. Report any unrun checks honestly. Work on main only, no GitHub Actions.

@@ -10,3 +10,5 @@ This is the future visual identity for FrameForge. Native WPF resources are auth
 - design-tokens.json: design/tooling reference; XAML is runtime authority.
 
 Resources are staged, not activated. Integration instructions: docs/FrameForge_Phaseframe_UI_Implementation.md.
+
+Implementation-only: assets are final for the approved UI direction. Reuse these native resources; do not invoke image generation or create new concept art. Implement and test the actual WPF application as directed in the implementation contract.
