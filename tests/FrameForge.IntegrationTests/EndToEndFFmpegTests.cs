@@ -126,7 +126,7 @@ public sealed class EndToEndFFmpegTests : IDisposable
     }
 
     [Fact]
-    public async Task AntigravityPreset_VietnamesePath_CompressesStrictlyUnder20MB_PreservesDurationAndSource()
+    public async Task CompactUnder20MbPreset_VietnamesePath_CompressesStrictlyUnder20MB_PreservesDurationAndSource()
     {
         string inputPath = Path.Combine(_workDir, "Bản ghi màn hình lỗi giao diện tiếng Việt.mp4");
         // High detail 1080p 30fps 12s at CRF 5 produces a large >22MB file
@@ -136,7 +136,7 @@ public sealed class EndToEndFFmpegTests : IDisposable
         DateTime originalWriteUtc = File.GetLastWriteTimeUtc(inputPath);
         _output.WriteLine($"Synthetic source size: {originalSize / 1_000_000.0:F2} MB ({originalSize:N0} bytes)");
 
-        var preset = BuiltInPresets.All.Single(p => p.Id == BuiltInPresets.AntigravityUnder20MbId);
+        var preset = BuiltInPresets.All.Single(p => p.Id == BuiltInPresets.CompactUnder20MbId);
         // Use a tight 4 MB target if synthetic video happens to be smaller than 20 MB, or 20 MB if >20 MB
         if (originalSize < 20_000_000)
         {
@@ -179,7 +179,7 @@ public sealed class EndToEndFFmpegTests : IDisposable
         Assert.NotNull(thumb);
         Assert.True(File.Exists(thumb));
 
-        _output.WriteLine($"Antigravity Result: {originalSize / 1_000_000.0:F2} MB -> {result.OutputSizeBytes / 1_000_000.0:F2} MB (-{result.ReductionPercent:F1}%) in {result.ProcessingDuration.TotalSeconds:F2}s ({result.EncoderUsed})");
+        _output.WriteLine($"Compact Under 20 MB Result: {originalSize / 1_000_000.0:F2} MB -> {result.OutputSizeBytes / 1_000_000.0:F2} MB (-{result.ReductionPercent:F1}%) in {result.ProcessingDuration.TotalSeconds:F2}s ({result.EncoderUsed})");
     }
 
     [Fact]

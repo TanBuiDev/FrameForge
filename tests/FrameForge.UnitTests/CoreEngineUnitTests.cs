@@ -26,7 +26,7 @@ public sealed class TargetSizeCalculatorTests
     };
 
     [Fact]
-    public void Calculate_AntigravityPreset_60s1080p_ReturnsOptimalBudgetUnder20MB()
+    public void Calculate_CompactUnder20MbPreset_60s1080p_ReturnsOptimalBudgetUnder20MB()
     {
         var media = CreateSampleMedia(durationSec: 60, width: 1920, height: 1080, sizeBytes: 90_000_000);
         var result = TargetSizeCalculator.Calculate(
@@ -125,9 +125,9 @@ public sealed class PlannerAndCompatibilityTests
     }
 
     [Fact]
-    public void BuiltInPresets_ContainsAntigravityUnder20MB_WithExactConstraints()
+    public void BuiltInPresets_ContainsCompactUnder20MB_WithExactConstraints()
     {
-        var preset = BuiltInPresets.All.Single(p => p.Id == BuiltInPresets.AntigravityUnder20MbId);
+        var preset = BuiltInPresets.All.Single(p => p.Id == BuiltInPresets.CompactUnder20MbId);
         Assert.Equal(20_000_000L, preset.HardLimitBytes);
         Assert.Equal(19_000_000L, preset.TargetBytes);
         Assert.Equal(OutputContainer.Mp4, preset.Container);
@@ -167,7 +167,7 @@ public sealed class ProgressParserAndCommandBuilderTests
         var plan = new EncodingPlan
         {
             InputFilePath = @"C:\Videos\Bản ghi màn hình tiếng Việt.mp4",
-            OutputFilePath = @"C:\Videos\Bản ghi màn hình tiếng Việt_antigravity.mp4",
+            OutputFilePath = @"C:\Videos\Bản ghi màn hình tiếng Việt_compact.mp4",
             TempOutputFilePath = @"C:\Videos\.frameforge_tmp_123.mp4",
             PassLogPrefix = @"C:\Temp\pass_123",
             Mode = CompressionMode.TargetFileSize,
@@ -211,13 +211,13 @@ public sealed class ProgressParserAndCommandBuilderTests
             File.WriteAllText(source, "dummy");
 
             var mgr = new TempFileManager(tempDir);
-            string first = mgr.ResolveOutputPath(source, null, "_antigravity", ".mp4", ConflictPolicy.AutoRename);
+            string first = mgr.ResolveOutputPath(source, null, "_compact", ".mp4", ConflictPolicy.AutoRename);
             Assert.NotEqual(source, first);
-            Assert.EndsWith("clip tiếng việt_antigravity.mp4", first);
+            Assert.EndsWith("clip tiếng việt_compact.mp4", first);
 
             File.WriteAllText(first, "existing");
-            string second = mgr.ResolveOutputPath(source, null, "_antigravity", ".mp4", ConflictPolicy.AutoRename);
-            Assert.EndsWith("clip tiếng việt_antigravity (2).mp4", second);
+            string second = mgr.ResolveOutputPath(source, null, "_compact", ".mp4", ConflictPolicy.AutoRename);
+            Assert.EndsWith("clip tiếng việt_compact (2).mp4", second);
         }
         finally
         {

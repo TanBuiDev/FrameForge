@@ -7,16 +7,16 @@
    - Chấm **xanh lá** (`FFmpeg 9.1...`): Ứng dụng đã sẵn sàng.
    - Chấm **đỏ** (`Chưa tìm thấy FFmpeg`): Vào mục **Cài đặt** → bấm **Tải FFmpeg** (hoặc chạy `winget install Gyan.FFmpeg`), sau đó chọn thư mục chứa `ffmpeg.exe` & `ffprobe.exe` hoặc bấm **Kiểm tra phần cứng**.
 
-## 2. Nén video gửi cho Google Antigravity (Dưới 20 MB)
+## 2. Nén video theo giới hạn dung lượng (Ví dụ dưới 20 MB)
 
-1. Tại màn hình **Nén video**, kéo thả video quay màn hình vào khung màu xanh (hoặc bấm **Chọn tệp video...**).
+1. Tại màn hình **Nén video**, kéo thả video quay màn hình vào vùng nhập tệp (hoặc bấm **Chọn tệp video...**).
 2. Ứng dụng sẽ hiển thị ảnh thu nhỏ (thumbnail), dung lượng gốc, thời lượng, độ phân giải, FPS và codec.
-3. Preset mặc định là **`Antigravity — Under 20 MB`** với mức chọn **`< 20 MB (Antigravity)`**:
+3. Preset mặc định là **`Compact Share — Under 20 MB`** với mức chọn **`< 20 MB`**:
    - Mặc định 15 FPS và bỏ âm thanh để giữ chữ, code và giao diện sắc nét nhất.
    - Nếu video có lời thuyết minh cần giữ lại, chỉ cần tích vào **Giữ âm thanh**.
 4. Bấm **Bắt đầu nén** và theo dõi tiến độ thời gian thực (Pass 1/2 → Pass 2/2 → Kiểm tra đầu ra).
-5. Khi hoàn tất, thẻ kết quả màu xanh hiển thị dung lượng trước/sau, tỷ lệ giảm (%), thời gian xử lý cùng 2 nút **Mở video** và **Mở thư mục**.
-6. Video gốc **không bao giờ bị thay đổi**; video mới mặc định nằm ngay cạnh video gốc với hậu tố `_antigravity.mp4`.
+5. Khi hoàn tất, thẻ kết quả hiển thị dung lượng trước/sau, tỷ lệ giảm (%), thời gian xử lý cùng 2 nút **Mở video** và **Mở thư mục**.
+6. Video gốc **không bao giờ bị thay đổi**; video mới mặc định nằm ngay cạnh video gốc với hậu tố `_compact.mp4`.
 
 ## 3. Chuyển đổi định dạng & Smart Remux
 

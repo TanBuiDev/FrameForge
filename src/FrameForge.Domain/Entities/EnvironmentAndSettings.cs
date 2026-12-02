@@ -50,7 +50,7 @@ public sealed record AppSettings
     public LanguagePreference Language { get; init; } = LanguagePreference.Vietnamese;
     public string? CustomFFmpegDirectory { get; init; }
     public HardwarePreference DefaultHardwarePreference { get; init; } = HardwarePreference.Auto;
-    public string DefaultPresetId { get; init; } = "antigravity-under-20mb";
+    public string DefaultPresetId { get; init; } = "compact-under-20mb";
     public bool UseSourceDirectoryForOutput { get; init; } = true;
     public string? CustomOutputDirectory { get; init; }
     public ConflictPolicy ConflictPolicy { get; init; } = ConflictPolicy.AutoRename;

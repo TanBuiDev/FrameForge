@@ -80,7 +80,7 @@
                             <TextBlock Text="{DynamicResource LabelTargetSize}" Style="{StaticResource PhaseSectionHeadingStyle}" Margin="0,0,0,8" />
                             <WrapPanel Margin="0,0,0,6">
                                 <RadioButton GroupName="TargetChip" Content="&lt; 10 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="10" />
-                                <RadioButton GroupName="TargetChip" Content="&lt; 20 MB (Antigravity)" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="20" />
+                                <RadioButton GroupName="TargetChip" Content="&lt; 20 MB" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="20" />
                                 <RadioButton GroupName="TargetChip" Content="&lt; 25 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="25" />
                                 <RadioButton GroupName="TargetChip" Content="&lt; 50 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="50" />
                                 <RadioButton GroupName="TargetChip" Content="&lt; 100 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectTargetChipCommand}" CommandParameter="100" />

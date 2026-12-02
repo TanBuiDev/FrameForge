@@ -4,7 +4,7 @@
 
 ## 1. Thuật toán kiểm soát dung lượng mục tiêu (`TargetSizeCalculator`)
 
-Để đảm bảo tệp đầu ra tuân thủ nghiêm ngặt giới hạn (ví dụ `< 20.000.000 bytes` cho Antigravity):
+Để đảm bảo tệp đầu ra tuân thủ nghiêm ngặt giới hạn dung lượng (ví dụ `< 20.000.000 bytes`):
 
 1. **Biên an toàn:** Đích tính toán mặc định bằng `95%` giới hạn cứng (`19.000.000 bytes` cho giới hạn `20.000.000 bytes`).
 2. **Dự trù overhead container:**

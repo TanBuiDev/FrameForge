@@ -1,70 +1,96 @@
 # FrameForge
 
-**FrameForge** là ứng dụng Windows Desktop mã nguồn mở chuyên dụng cho nén và chuyển đổi video bằng **FFmpeg / FFprobe**, được thiết kế theo chuẩn phần mềm thương mại: nhanh, ổn định, kiểm soát chính xác dung lượng đầu ra và ưu tiên độ rõ nét của chữ/giao diện trên video quay màn hình.
+**FrameForge** is an open-source Windows desktop video studio powered by **FFmpeg** and **FFprobe** (.NET 10 / WPF). It is built for fast, reliable, offline video compression, lossless cutting and splitting, format conversion, and batch processing — with strict output size validation and zero modification to source files.
 
 ---
 
-## Tính năng nổi bật
+## Key Features
 
-- **Preset mặc định `Antigravity — Under 20 MB`:** Kiểm soát dung lượng đầu ra nghiêm ngặt `< 20.000.000 bytes` (đích ~19 MB) bằng **Two-Pass Encoding**, tối ưu độ sắc nét văn bản/UI/mã nguồn (BT.709, `yuv420p`, 15 FPS, không upscale), hậu kiểm tự động bằng `FFprobe` và tự điều chỉnh bitrate thử lại tối đa 3 lần nếu vượt giới hạn.
-- **Nén theo dung lượng mục tiêu:** Chọn nhanh `< 10 MB`, `< 20 MB`, `< 25 MB`, `< 50 MB`, `< 100 MB` hoặc dung lượng tùy chỉnh; cảnh báo sớm khi mục tiêu bất khả thi kèm gợi ý điều chỉnh.
-- **7 Preset tích hợp & Preset cá nhân:** Tạo, chỉnh sửa, sao chép, xóa preset tùy chỉnh.
-- **Tăng tốc phần cứng có xác minh thực tế:** Tự động chạy probe encode 1-frame thực tế trên máy cho **NVIDIA NVENC**, **Intel Quick Sync (QSV)**, **AMD AMF** và **CPU (`libx264`, `libx265`, `libsvtav1`)**; tự động fallback sang CPU nếu GPU gặp lỗi.
-- **Chuyển đổi định dạng & Smart Remux:** Hỗ trợ MP4, MKV, WebM, MOV (H.264, H.265, AV1), tự nhận diện khả năng **Stream Copy (Remux)** không encode lại và kiểm tra tương thích container/codec.
-- **Hàng đợi xử lý & Lịch sử cục bộ:** Xử lý nhiều video tuần tự hoặc song song cấu hình được; lưu lịch sử metadata cục bộ (không lưu file video).
-- **Cắt, Chia & Ghép Video (Smart Cut & Split):**
-  - Cắt thủ công (In/Out, timecode `HH:mm:ss.fff`, giữ hoặc đảo vùng chọn để loại bỏ đoạn không mong muốn).
-  - Chia tự động theo **dung lượng (MB thập phân, mặc định `< 20.000.000 bytes`)**, **thời lượng**, **số phần (N)**, **Chapter**, **Keyframe**, hoặc dò **chuyển cảnh / đoạn im lặng / màn hình đen**.
-  - Chế độ **Lossless (Stream Copy)**, **Smart** (ưu tiên copy, tự chia tại keyframe hoặc nén riêng đoạn có GOP quá lớn để đạt giới hạn MB), **Compress & Split**, **Exact Re-encode** và **Hybrid Smart Cut (Experimental)**.
-  - Ghép nhiều video (**Concat Stream Copy** hoặc tự chuẩn hóa nếu khác codec/độ phân giải) kèm kiểm tra tương thích trước khi chạy, chọn track video/âm thanh/phụ đề, xuất **Manifest JSON** và **EDL JSON/CSV**.
-- **An toàn tuyệt đối cho dữ liệu & hệ thống:**
-  - Không bao giờ ghi đè hay chỉnh sửa video gốc.
-  - Quản lý tiến trình con bằng **Win32 Job Object** (`KILL_ON_JOB_CLOSE`) — không bao giờ để lại tiến trình FFmpeg mồ côi.
-  - Xử lý 100% cục bộ, không telemetry, không yêu cầu Internet hay quyền Administrator.
-- **Giao diện Phaseframe Studio 2.1 (Native WPF):** Hỗ trợ **System / Dark / Light Theme** (chuyển trực tiếp), song ngữ **Tiếng Việt & Tiếng Anh**, DPI Scaling `100%–200%`, High Contrast và Reduced Motion.
+### Target-Size Video Compression
+- **Strict File-Size Control:** Compress videos to stay strictly under `< 10 MB`, `< 20 MB`, `< 25 MB`, `< 50 MB`, `< 100 MB`, or any custom decimal MB limit using **Two-Pass Encoding** and automatic bitrate budgeting.
+- **Screen-Recording & Text Clarity:** Built-in `Compact Share — Under 20 MB` and `Screen Recording — Text Clarity` presets preserve crisp UI, text, and code readability (`BT.709`, `yuv420p`, no upscaling).
+- **Post-Encode Validation & Auto-Retry:** Verifies output size, stream integrity, and duration via `FFprobe` before marking a job complete, with bounded bitrate-adjusted retries if an output exceeds the hard limit.
+- **Feasibility Gate:** Detects impractical targets upfront and suggests resolution, frame rate, or audio adjustments before encoding starts.
+- **Built-In & Custom Presets:** Ships with 7 curated presets plus full create, edit, duplicate, and delete support for user presets.
+
+### Smart Cut, Split & Concat
+- **Manual Cutting:** Frame-accurate In/Out selection (`HH:mm:ss.fff`), timeline markers, segment management, and keep/invert-selection workflows for removing unwanted sections.
+- **Flexible Splitting:** Automatically split by **target file size (MB)**, **duration**, **equal part count (N)**, **chapters**, **keyframes**, or automated **scene change / silence / black-frame detection**.
+- **Multiple Processing Modes:** Supports **Lossless (Stream Copy)**, **Smart Split**, **Compress & Split**, **Exact Re-encode**, and **Hybrid Smart Cut (Experimental)**.
+- **Multi-File Concat & Track Selection:** Merge multiple videos via stream copy or automatic normalization when codecs/resolutions differ; select specific video, audio, and subtitle tracks; export **JSON manifests** and **EDL (JSON/CSV)**.
+
+### Format Conversion & Smart Remux
+- Convert between **MP4**, **MKV**, **WebM**, and **MOV** (`H.264`, `H.265`, `AV1`).
+- Automatically detects container/codec compatibility and offers near-instant **Stream Copy (Remux)** with zero quality loss.
+
+### Hardware Acceleration, Queue & Safety
+- **Verified Hardware Encoders:** Runs a real 1-frame startup probe for **NVIDIA NVENC**, **Intel Quick Sync (QSV)**, **AMD AMF**, and **CPU (`libx264`, `libx265`, `libsvtav1`)**, with automatic CPU fallback on encoder failure.
+- **Batch Queue & Local History:** Process multiple videos sequentially or with configurable parallelism; view local job history without storing media copies.
+- **Source-File & Process Safety:** Never overwrites original files; manages child `ffmpeg` processes with **Win32 Job Objects** (`KILL_ON_JOB_CLOSE`) to prevent orphaned background processes; runs **100% locally offline** with no telemetry or administrator privileges required.
+
+### Phaseframe Studio 2.1 Desktop UI
+- Native WPF vector design system with live **System / Light / Dark** theme switching, **English / Vietnamese** localization, **100%–200% DPI scaling**, **High Contrast** support, and **Reduced Motion** awareness.
 
 ---
 
-## Yêu cầu hệ thống & Môi trường phát triển
+## Requirements
 
-- **Người dùng cuối (Bản phát hành Self-Contained):** Windows 10/11 64-bit (không cần cài `.NET SDK`) + **FFmpeg & FFprobe** (có sẵn trong `PATH` hoặc chọn thư mục trong Cài đặt).
-- **Nhà phát triển (Build từ mã nguồn):**
-  - `.NET 10 SDK` LTS (khóa tại `global.json`, phát triển và kiểm thử trên `10.0.404`).
-  - `FFmpeg` & `FFprobe` (phát triển và kiểm thử trên `Gyan.FFmpeg 9.1 Full x64`).
+- **End Users (Self-Contained Release):** Windows 10/11 (x64) + `ffmpeg` and `ffprobe` available in `PATH` (or configured in **Settings**).
+- **Developers (Building from Source):**
+  - [.NET 10 SDK](https://dotnet.microsoft.com/) (pinned via `global.json`)
+  - [FFmpeg & FFprobe](https://ffmpeg.org/) on `PATH` (required for integration tests; e.g. `winget install Gyan.FFmpeg`)
 
 ---
 
-## Build, Kiểm thử & Đóng gói
+## Quick Start
 
 ```powershell
-# Khôi phục gói theo lock file và build toàn bộ solution
-dotnet build FrameForge.slnx
+# Restore and build the solution
+dotnet build FrameForge.slnx -c Release
 
-# Chạy toàn bộ Unit Tests và Integration Tests (yêu cầu FFmpeg/FFprobe trên PATH)
-dotnet test FrameForge.slnx
+# Run unit and end-to-end FFmpeg integration tests
+dotnet test FrameForge.slnx -c Release --no-build
 
-# Kiểm tra lỗ hổng bảo mật NuGet
-dotnet list FrameForge.slnx package --vulnerable --include-transitive
-
-# Chạy ứng dụng Desktop
+# Launch the desktop application
 dotnet run --project src/FrameForge.Desktop/FrameForge.Desktop.csproj
 
-# Đóng gói bản Release Self-Contained (người dùng cuối không cần cài .NET SDK)
-dotnet publish src/FrameForge.Desktop/FrameForge.Desktop.csproj -c Release -r win-x64 --self-contained true -o publish/FrameForge-win-x64
+# Publish a self-contained single-file Windows x64 executable
+dotnet publish src/FrameForge.Desktop/FrameForge.Desktop.csproj `
+  -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -o publish/FrameForge-win-x64
 ```
 
 ---
 
-## Tài liệu chi tiết
+## Architecture
 
-- [Kiến trúc phần mềm (ARCHITECTURE.md)](docs/ARCHITECTURE.md)
-- [Hệ thống thiết kế UI/UX (DESIGN_SYSTEM.md)](docs/DESIGN_SYSTEM.md)
-- [Động cơ FFmpeg & Thuật toán nén (FFMPEG_ENGINE.md)](docs/FFMPEG_ENGINE.md)
-- [Hướng dẫn sử dụng (USER_GUIDE.md)](docs/USER_GUIDE.md)
-- [Kiến trúc & Thuật toán Cắt/Chia/Ghép (SMART_CUT_SPLIT.md)](docs/SMART_CUT_SPLIT.md)
+FrameForge follows a clean, layered .NET 10 solution structure:
+
+```text
+src/
+├── FrameForge.Domain          # Core entities, enums, and domain models
+├── FrameForge.Application     # Presets, bitrate calculation, planning, queue, and use cases
+├── FrameForge.Multimedia      # FFmpeg/FFprobe engine, encoder probing, smart cut/split, validation
+├── FrameForge.Infrastructure  # Local JSON persistence, temp file management, Win32 shell/process helpers
+└── FrameForge.Desktop         # WPF MVVM desktop app and Phaseframe Studio 2.1 design system
+tests/
+├── FrameForge.UnitTests       # Fast domain, bitrate, command-builder, and cut-planning unit tests
+└── FrameForge.IntegrationTests # Real FFmpeg/FFprobe end-to-end compression, remux, and split tests
+```
 
 ---
 
-## Giấy phép & Tuân thủ FFmpeg
+## Documentation
 
-FrameForge không nhúng sẵn file nhị phân FFmpeg trong kho mã nguồn. Khi sử dụng hoặc phân phối kèm bản build `FFmpeg Full` (chứa `libx264`/`libx265`), vui lòng tuân thủ giấy phép **GPL-3.0** của FFmpeg (chi tiết xem trong [docs/FFMPEG_ENGINE.md](docs/FFMPEG_ENGINE.md)).
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Design System](docs/DESIGN_SYSTEM.md)
+- [FFmpeg Engine & Compression Pipeline](docs/FFMPEG_ENGINE.md)
+- [Smart Cut & Split Guide](docs/SMART_CUT_SPLIT.md)
+- [User Guide](docs/USER_GUIDE.md)
+
+---
+
+## Third-Party Notices & FFmpeg Compliance
+
+FrameForge does not bundle FFmpeg binaries in this repository. If you distribute FrameForge alongside a GPL build of FFmpeg (such as builds including `libx264` or `libx265`), ensure compliance with the corresponding FFmpeg license terms. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for upstream component notices.

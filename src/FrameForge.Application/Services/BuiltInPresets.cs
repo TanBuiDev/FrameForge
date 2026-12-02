@@ -5,15 +5,15 @@ namespace FrameForge.Application.Services;
 
 public static class BuiltInPresets
 {
-    public const string AntigravityUnder20MbId = "antigravity-under-20mb";
+    public const string CompactUnder20MbId = "compact-under-20mb";
 
     public static IReadOnlyList<CompressionPreset> All { get; } =
     [
         new CompressionPreset
         {
-            Id = AntigravityUnder20MbId,
-            Name = "Antigravity — Under 20 MB",
-            Description = "Tối ưu riêng cho tải lên AI (dưới 20.000.000 bytes): giữ rõ chữ, UI và mã nguồn, mặc định 15 FPS, bỏ âm thanh (có thể bật lại).",
+            Id = CompactUnder20MbId,
+            Name = "Compact Share — Under 20 MB",
+            Description = "Tối ưu cho chia sẻ nhanh & tải lên web/chat (dưới 20.000.000 bytes): giữ rõ chữ, UI và mã nguồn, mặc định 15 FPS, bỏ âm thanh (có thể bật lại).",
             IsBuiltIn = true,
             Mode = CompressionMode.TargetFileSize,
             HardLimitBytes = 20_000_000L,
@@ -31,7 +31,7 @@ public static class BuiltInPresets
             HardwarePreference = HardwarePreference.Auto,
             PreferTwoPass = true,
             OptimizeForScreenText = true,
-            OutputSuffix = "_antigravity"
+            OutputSuffix = "_compact"
         },
         new CompressionPreset
         {

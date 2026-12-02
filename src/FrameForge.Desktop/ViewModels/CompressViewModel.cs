@@ -100,7 +100,7 @@ public sealed partial class CompressViewModel : ObservableObject
 
         var settings = await _settingsService.LoadAsync();
         SelectedPreset = Presets.FirstOrDefault(p => p.Id == settings.DefaultPresetId)
-                         ?? Presets.FirstOrDefault(p => p.Id == BuiltInPresets.AntigravityUnder20MbId)
+                         ?? Presets.FirstOrDefault(p => p.Id == BuiltInPresets.CompactUnder20MbId)
                          ?? Presets.FirstOrDefault();
     }
 
