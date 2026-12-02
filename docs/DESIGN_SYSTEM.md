@@ -1,6 +1,6 @@
 # Hệ Thống Thiết Kế UI/UX — FrameForge
 
-> **Hệ thống thiết kế chính thức (đã tích hợp): Phaseframe Studio 2.1.** Xem [đặc tả triển khai](FrameForge_Phaseframe_UI_Implementation.md) và tài nguyên XAML/SVG tại `src/FrameForge.Desktop/DesignSystem/Phaseframe/`. Mọi tính năng và màn hình mới bắt buộc tái sử dụng hệ thống này (không tạo bảng màu hay design system riêng).
+> **Hệ thống thiết kế chính thức: Phaseframe Studio 2.1.** Toàn bộ tài nguyên XAML/SVG nằm tại `src/FrameForge.Desktop/DesignSystem/Phaseframe/`. Mọi tính năng và màn hình mới tái sử dụng trực tiếp hệ thống token, style và icon này.
 
 ## 1. Triết lý thiết kế
 

@@ -21,7 +21,7 @@
   - Không bao giờ ghi đè hay chỉnh sửa video gốc.
   - Quản lý tiến trình con bằng **Win32 Job Object** (`KILL_ON_JOB_CLOSE`) — không bao giờ để lại tiến trình FFmpeg mồ côi.
   - Xử lý 100% cục bộ, không telemetry, không yêu cầu Internet hay quyền Administrator.
-- **Giao diện Windows 11 Fluent hiện đại:** Hỗ trợ **System / Dark / Light Theme**, song ngữ **Tiếng Việt & Tiếng Anh**, DPI Scaling `100%–200%`.
+- **Giao diện Phaseframe Studio 2.1 (Native WPF):** Hỗ trợ **System / Dark / Light Theme** (chuyển trực tiếp), song ngữ **Tiếng Việt & Tiếng Anh**, DPI Scaling `100%–200%`, High Contrast và Reduced Motion.
 
 ---
 
@@ -62,8 +62,6 @@ dotnet publish src/FrameForge.Desktop/FrameForge.Desktop.csproj -c Release -r wi
 - [Động cơ FFmpeg & Thuật toán nén (FFMPEG_ENGINE.md)](docs/FFMPEG_ENGINE.md)
 - [Hướng dẫn sử dụng (USER_GUIDE.md)](docs/USER_GUIDE.md)
 - [Kiến trúc & Thuật toán Cắt/Chia/Ghép (SMART_CUT_SPLIT.md)](docs/SMART_CUT_SPLIT.md)
-- [Báo cáo kiểm thử & Đo hiệu năng (TEST_REPORT.md)](docs/TEST_REPORT.md)
-- [Báo cáo kiểm thử Smart Cut & Split (SMART_CUT_SPLIT_TEST_REPORT.md)](docs/SMART_CUT_SPLIT_TEST_REPORT.md)
 
 ---
 
