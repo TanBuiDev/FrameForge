@@ -4,9 +4,10 @@
     <FontFamily x:Key="PrimaryFont">Segoe UI Variable, Segoe UI, Arial</FontFamily>
     <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
 
-    <sys:Double x:Key="FontSizeTitle">22</sys:Double>
-    <sys:Double x:Key="FontSizeSection">15</sys:Double>
-    <sys:Double x:Key="FontSizeBody">13.5</sys:Double>
+    <!-- Phaseframe Studio 2.1 canonical type scale: 26 / 16 / 14 / 12 DIP -->
+    <sys:Double x:Key="FontSizeTitle">26</sys:Double>
+    <sys:Double x:Key="FontSizeSection">16</sys:Double>
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
     <sys:Double x:Key="FontSizeCaption">12</sys:Double>
     <sys:Double x:Key="FontSizeMetric">18</sys:Double>
 
@@ -17,6 +18,6 @@
     <CornerRadius x:Key="RadiusMd">10</CornerRadius>
     <CornerRadius x:Key="RadiusLg">12</CornerRadius>
 
-    <Thickness x:Key="CardPadding">18</Thickness>
-    <Thickness x:Key="SectionMargin">0,0,0,14</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
+    <Thickness x:Key="SectionMargin">0,0,0,16</Thickness>
 </ResourceDictionary>

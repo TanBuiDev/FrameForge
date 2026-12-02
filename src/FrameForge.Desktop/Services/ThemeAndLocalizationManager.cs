@@ -6,12 +6,21 @@ namespace FrameForge.Desktop.Services;
 
 public static class ThemeAndLocalizationManager
 {
-    private const string ThemePrefix = "DesignSystem/Tokens/Colors.";
+    private const string ThemePrefix = "DesignSystem/Phaseframe/Colors.";
     private const string BrandMarkPrefix = "DesignSystem/Brand/BrandMark.";
     private const string LangPrefix = "Localization/Strings.";
 
+    private static ThemePreference _currentPreference = ThemePreference.System;
+    private static bool _systemEventsSubscribed;
+
+    public static bool IsHighContrast => SystemParameters.HighContrast;
+    public static bool IsReducedMotion => !SystemParameters.ClientAreaAnimation || SystemParameters.HighContrast;
+
     public static void ApplyTheme(ThemePreference preference)
     {
+        _currentPreference = preference;
+        EnsureSystemPreferenceListener();
+
         if (System.Windows.Application.Current is null) return;
 
         bool useDark = preference switch
@@ -22,15 +31,15 @@ public static class ThemeAndLocalizationManager
         };
 
         string colorUri = useDark
-            ? "DesignSystem/Tokens/Colors.Dark.xaml"
-            : "DesignSystem/Tokens/Colors.Light.xaml";
+            ? "DesignSystem/Phaseframe/Colors.Dark.xaml"
+            : "DesignSystem/Phaseframe/Colors.Light.xaml";
 
         string markUri = useDark
             ? "DesignSystem/Brand/BrandMark.Dark.xaml"
             : "DesignSystem/Brand/BrandMark.Light.xaml";
 
-        ReplaceMergedDictionary(ThemePrefix, new Uri(colorUri, UriKind.Relative));
-        ReplaceMergedDictionary(BrandMarkPrefix, new Uri(markUri, UriKind.Relative));
+        ReplaceMergedDictionaryInPlace(ThemePrefix, new Uri(colorUri, UriKind.Relative));
+        ReplaceMergedDictionaryInPlace(BrandMarkPrefix, new Uri(markUri, UriKind.Relative));
     }
 
     public static void ApplyLanguage(LanguagePreference language)
@@ -41,20 +50,48 @@ public static class ThemeAndLocalizationManager
             ? "Localization/Strings.en.xaml"
             : "Localization/Strings.vi.xaml";
 
-        ReplaceMergedDictionary(LangPrefix, new Uri(uri, UriKind.Relative));
+        ReplaceMergedDictionaryInPlace(LangPrefix, new Uri(uri, UriKind.Relative));
     }
 
-    private static void ReplaceMergedDictionary(string prefix, Uri newSource)
+    public static void UnsubscribeSystemEvents()
+    {
+        if (!_systemEventsSubscribed) return;
+        SystemEvents.UserPreferenceChanged -= OnSystemUserPreferenceChanged;
+        _systemEventsSubscribed = false;
+    }
+
+    private static void EnsureSystemPreferenceListener()
+    {
+        if (_systemEventsSubscribed) return;
+        SystemEvents.UserPreferenceChanged += OnSystemUserPreferenceChanged;
+        _systemEventsSubscribed = true;
+    }
+
+    private static void OnSystemUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        if (_currentPreference != ThemePreference.System) return;
+        if (e.Category is not (UserPreferenceCategory.General or UserPreferenceCategory.Color or UserPreferenceCategory.Accessibility))
+            return;
+
+        System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => ApplyTheme(ThemePreference.System));
+    }
+
+    private static void ReplaceMergedDictionaryInPlace(string prefix, Uri newSource)
     {
         var merged = System.Windows.Application.Current.Resources.MergedDictionaries;
-        for (int i = merged.Count - 1; i >= 0; i--)
+        // Construct new dictionary before replacing old to avoid broken UI on load failure
+        var newDict = new ResourceDictionary { Source = newSource };
+
+        for (int i = 0; i < merged.Count; i++)
         {
             if (merged[i].Source?.OriginalString.Contains(prefix, StringComparison.OrdinalIgnoreCase) == true)
             {
-                merged.RemoveAt(i);
+                merged[i] = newDict;
+                return;
             }
         }
-        merged.Add(new ResourceDictionary { Source = newSource });
+
+        merged.Insert(0, newDict);
     }
 
     private static bool IsSystemDarkMode()

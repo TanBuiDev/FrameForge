@@ -65,6 +65,12 @@ public partial class App : System.Windows.Application
 
             await mainVm.InitializeAsync();
             logger.Info("MainViewModel initialized.");
+
+            if (e.Args.Length >= 2 && string.Equals(e.Args[0], "--capture-ui", StringComparison.OrdinalIgnoreCase))
+            {
+                await CaptureRealScreenshotsAsync(mainWindow, mainVm, e.Args[1]);
+                Shutdown(0);
+            }
         }
         catch (Exception ex)
         {
@@ -76,8 +82,43 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        Services.ThemeAndLocalizationManager.UnsubscribeSystemEvents();
         _serviceProvider?.Dispose();
         base.OnExit(e);
+    }
+
+    private static async Task CaptureRealScreenshotsAsync(MainWindow window, MainViewModel vm, string outputDir)
+    {
+        System.IO.Directory.CreateDirectory(outputDir);
+        var originalTheme = vm.ActiveTheme;
+
+        async Task SnapAsync(string nav, string theme, string fileName)
+        {
+            await vm.NavigateCommand.ExecuteAsync(nav);
+            await vm.SetThemeCommand.ExecuteAsync(theme);
+            window.UpdateLayout();
+            await Task.Delay(350);
+            await window.Dispatcher.InvokeAsync(() =>
+            {
+                window.UpdateLayout();
+                int w = Math.Max(1, (int)Math.Round(window.ActualWidth));
+                int h = Math.Max(1, (int)Math.Round(window.ActualHeight));
+                var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(w, h, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                rtb.Render(window);
+                var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+                encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
+                using var fs = System.IO.File.Create(System.IO.Path.Combine(outputDir, fileName));
+                encoder.Save(fs);
+            }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        await SnapAsync("Compress", "Light", "compress_light.png");
+        await SnapAsync("Compress", "Dark", "compress_dark.png");
+        await SnapAsync("CutSplit", "Dark", "cutsplit_dark.png");
+        await SnapAsync("Settings", "Light", "settings_light.png");
+        await SnapAsync("Settings", "Dark", "settings_dark.png");
+
+        await vm.SetThemeCommand.ExecuteAsync(originalTheme.ToString());
     }
 
     private static void ConfigureServices(IServiceCollection services)

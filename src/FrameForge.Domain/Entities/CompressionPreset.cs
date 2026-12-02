@@ -27,4 +27,6 @@ public sealed record CompressionPreset
     public bool PreferTwoPass { get; init; } = true;
     public bool OptimizeForScreenText { get; init; }
     public string OutputSuffix { get; init; } = "_compressed";
+
+    public override string ToString() => Name;
 }

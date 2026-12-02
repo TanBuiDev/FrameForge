@@ -7,12 +7,30 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="DesignSystem/Tokens/Colors.Light.xaml" />
+                <!-- Index 0: Active Phaseframe Theme Colors (single active color dictionary, swapped in-place) -->
+                <ResourceDictionary Source="DesignSystem/Phaseframe/Colors.Light.xaml" />
+                <!-- Index 1: Active BrandMark (swapped in-place for Light/Dark surfaces) -->
                 <ResourceDictionary Source="DesignSystem/Brand/BrandMark.Light.xaml" />
+                <!-- Shared Phaseframe 2.1 Vector & Typography Dictionaries (merged once) -->
+                <ResourceDictionary Source="DesignSystem/Phaseframe/PhasePatterns.xaml" />
+                <ResourceDictionary Source="DesignSystem/Phaseframe/PhaseIcons.xaml" />
                 <ResourceDictionary Source="DesignSystem/Tokens/TypographyAndSpacing.xaml" />
                 <ResourceDictionary Source="Localization/Strings.vi.xaml" />
                 <ResourceDictionary Source="DesignSystem/Styles/Controls.xaml" />
+                <ResourceDictionary Source="DesignSystem/Phaseframe/PhaseStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Fixed dark-surface BrandMark for the always-dark Phaseframe Sidebar -->
+            <DrawingImage x:Key="FrameForgeSidebarMark">
+                <DrawingImage.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H208 V208 H0 Z" />
+                        <GeometryDrawing Brush="#D0F85D" Geometry="M24 64 L64 24 H176 L144 56 H77 L56 77 V132 L24 164 Z" />
+                        <GeometryDrawing Brush="#A99AF7" Geometry="M176 40 V144 L136 184 H24 L56 152 H123 L144 131 V72 Z" />
+                        <GeometryDrawing Brush="#D0F85D" Geometry="M72 84 H132 L104 112 H72 Z" />
+                    </DrawingGroup>
+                </DrawingImage.Drawing>
+            </DrawingImage>
 
             <conv:FileSizeConverter x:Key="FileSizeConverter" />
             <conv:DurationConverter x:Key="DurationConverter" />

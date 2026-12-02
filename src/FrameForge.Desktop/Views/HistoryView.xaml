@@ -1,19 +1,27 @@
 <UserControl x:Class="FrameForge.Desktop.Views.HistoryView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid Margin="24,20">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,14">
-            <TextBlock Text="{DynamicResource HistoryHeader}" Style="{StaticResource PageTitleStyle}" />
-            <TextBlock Text="Chỉ lưu thông tin tổng hợp cục bộ, không sao chép nội dung video." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
-        </StackPanel>
+        <!-- Phaseframe Header -->
+        <Border Grid.Row="0" Background="{DynamicResource PhaseHeaderGradientBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MinHeight="92">
+            <Grid ClipToBounds="True">
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseAmbientGlowBrush}" />
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseHeaderPatternBrush}" Opacity="0.68" />
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseHeaderVeilBrush}" />
+                <StackPanel Margin="24,16" VerticalAlignment="Center" MaxWidth="680" HorizontalAlignment="Left">
+                    <TextBlock Text="{DynamicResource HistoryHeader}" Style="{StaticResource PhasePageHeadingStyle}" />
+                    <TextBlock Text="Chỉ lưu thông tin tổng hợp cục bộ, không sao chép nội dung video." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
-        <Grid Grid.Row="1" Margin="0,0,0,14">
+        <Grid Grid.Row="1" Margin="24,18,24,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -24,11 +32,11 @@
             <Button Grid.Column="2" Content="Xóa toàn bộ" Style="{StaticResource DangerButtonStyle}" Command="{Binding ClearAllCommand}" Margin="8,0,0,0" />
         </Grid>
 
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="24,0,24,18">
             <ItemsControl ItemsSource="{Binding Entries}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10" Padding="14">
+                        <Border Style="{StaticResource PhasePanelStyle}" Margin="0,0,0,10" Padding="14">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />

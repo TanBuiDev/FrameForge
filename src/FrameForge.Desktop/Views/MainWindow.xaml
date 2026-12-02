@@ -3,89 +3,211 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource AppTitle}"
         Icon="pack://application:,,,/Resources/Brand/FrameForge.ico"
-        Width="1160" Height="780"
+        Width="1360" Height="840"
         MinWidth="920" MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource CanvasBgBrush}"
+        Background="{DynamicResource PhaseCanvasGradientBrush}"
         Foreground="{DynamicResource TextPrimaryBrush}"
-        FontFamily="{StaticResource PrimaryFont}">
+        FontFamily="{StaticResource PrimaryFont}"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="224" />
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar -->
-        <Border Grid.Column="0" Background="{DynamicResource SidebarBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
-            <DockPanel LastChildFill="True">
-                <!-- App Brand -->
-                <StackPanel DockPanel.Dock="Top" Margin="16,18,16,16">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Image Source="{DynamicResource FrameForgeBrandMark}" Width="28" Height="28" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,10,0" />
-                        <TextBlock Text="FrameForge" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
-                    </StackPanel>
-                    <TextBlock Text="{DynamicResource AppTagline}" Style="{StaticResource MutedTextStyle}" Margin="38,2,0,0" TextWrapping="Wrap" />
-                </StackPanel>
+        <!-- Fixed-Dark Branded Phaseframe Sidebar (216 DIP expanded / 64 DIP collapsed) -->
+        <Border Grid.Column="0" Width="{Binding SidebarWidth}" Background="{DynamicResource PhaseSidebarGradientBrush}" BorderBrush="{DynamicResource PhaseSidebarBorderBrush}" BorderThickness="0,0,1,0">
+            <Grid ClipToBounds="True">
+                <!-- Decorative Lower Geometric Pattern Overlay (non-interactive) -->
+                <Border Style="{StaticResource PhasePatternLayerStyle}"
+                        Background="{DynamicResource PhaseSidebarPatternBrush}"
+                        Opacity="0.65"
+                        Visibility="{Binding ShowDecorativeLayers, Converter={StaticResource BoolToVis}}" />
 
-                <!-- FFmpeg Status Footer -->
-                <Border DockPanel.Dock="Bottom" Margin="10,0,10,12" Padding="12,10" Background="{DynamicResource SurfaceBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusSm}">
-                    <StackPanel>
+                <DockPanel LastChildFill="True">
+                    <!-- Brand Logo & Wordmark -->
+                    <StackPanel DockPanel.Dock="Top" Margin="14,16,14,14">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Margin="0,0,8,0">
-                                <Ellipse.Style>
-                                    <Style TargetType="Ellipse">
-                                        <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsFFmpegReady}" Value="True">
-                                                <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                            <TextBlock Text="{Binding FfmpegVersionText}" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <Image Source="{StaticResource FrameForgeSidebarMark}" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality" />
+                            <TextBlock Text="FrameForge" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"
+                                       Foreground="{DynamicResource PhaseSidebarTextBrush}"
+                                       Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
-                        <TextBlock Text="{Binding HardwareSummaryText}" Style="{StaticResource MutedTextStyle}" Margin="16,3,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{DynamicResource AppTagline}" FontSize="11.5" Margin="40,3,0,0" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource PhaseSidebarMutedBrush}"
+                                   Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
                     </StackPanel>
-                </Border>
 
-                <!-- Navigation Items -->
-                <StackPanel Margin="0,4,0,0">
-                    <RadioButton GroupName="MainNav" IsChecked="True" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="Compress">
-                        <TextBlock Text="{DynamicResource NavCompress}" />
-                    </RadioButton>
-                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="CutSplit">
-                        <TextBlock Text="{DynamicResource NavCutSplit}" />
-                    </RadioButton>
-                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="Convert">
-                        <TextBlock Text="{DynamicResource NavConvert}" />
-                    </RadioButton>
-                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="Queue">
-                        <DockPanel LastChildFill="True">
-                            <Border DockPanel.Dock="Right" Padding="7,1" CornerRadius="10" Background="{DynamicResource AccentSoftBgBrush}" VerticalAlignment="Center"
-                                    Visibility="{Binding PendingQueueCount, Converter={StaticResource NullToVis}}">
-                                <TextBlock Text="{Binding PendingQueueCount}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
-                            </Border>
-                            <TextBlock Text="{DynamicResource NavQueue}" VerticalAlignment="Center" />
-                        </DockPanel>
-                    </RadioButton>
-                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="History">
-                        <TextBlock Text="{DynamicResource NavHistory}" />
-                    </RadioButton>
-                    <RadioButton GroupName="MainNav" Style="{StaticResource SidebarNavRadioStyle}"
-                                 Command="{Binding NavigateCommand}" CommandParameter="Settings">
-                        <TextBlock Text="{DynamicResource NavSettings}" />
-                    </RadioButton>
-                </StackPanel>
-            </DockPanel>
+                    <!-- Decorative Glass Frame Footer (only when expanded & not high contrast) -->
+                    <Border DockPanel.Dock="Bottom" Height="130" Margin="12,4,12,8"
+                            Style="{StaticResource PhasePatternLayerStyle}"
+                            Background="{DynamicResource PhaseGlassFrameBrush}"
+                            Opacity="0.82"
+                            Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+
+                    <!-- Navigation Items with PhaseIcons -->
+                    <StackPanel Margin="0,4,0,0">
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsCompressNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavCompress}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="Compress">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconCompress}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                <TextBlock Text="{DynamicResource NavCompress}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsCutSplitNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavCutSplit}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="CutSplit">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconCut}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                <TextBlock Text="{DynamicResource NavCutSplit}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsConvertNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavConvert}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="Convert">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconConvert}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                <TextBlock Text="{DynamicResource NavConvert}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsQueueNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavQueue}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="Queue">
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Right" Padding="6,1" CornerRadius="10" Background="{DynamicResource PhaseBrandCitronBrush}" VerticalAlignment="Center"
+                                        Visibility="{Binding PendingQueueCount, Converter={StaticResource NullToVis}}">
+                                    <TextBlock Text="{Binding PendingQueueCount}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconQueue}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                    <TextBlock Text="{DynamicResource NavQueue}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                               Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </RadioButton>
+
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsHistoryNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavHistory}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="History">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconHistory}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                <TextBlock Text="{DynamicResource NavHistory}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton GroupName="MainNav" IsChecked="{Binding IsSettingsNav, Mode=OneWay}" Style="{StaticResource SidebarNavRadioStyle}"
+                                     ToolTip="{DynamicResource NavSettings}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="Settings">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconSettings}"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="18" Height="18" />
+                                <TextBlock Text="{DynamicResource NavSettings}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
         </Border>
 
-        <!-- Active View Content -->
-        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" Margin="0" />
+        <!-- Main Right Workspace: Command Bar (52 DIP) + Active View + Status Bar (28 DIP) -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="28" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Command Bar -->
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="14,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource PhaseIconButtonStyle}" Height="34" MinHeight="34" Width="34" MinWidth="34" Padding="0"
+                                Command="{Binding ToggleSidebarCommand}" ToolTip="Thu gọn / Mở rộng Sidebar">
+                            <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconQueue}" Stroke="{DynamicResource TextPrimaryBrush}" Width="16" Height="16" />
+                        </Button>
+                        <TextBlock Text="FrameForge Studio" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </StackPanel>
+
+                    <!-- Right Quick Controls: Theme Switcher + Language Toggle -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource SurfaceSecondaryBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton GroupName="TopTheme" IsChecked="{Binding IsSystemTheme, Mode=OneWay}" Style="{StaticResource PhaseChoiceRadioStyle}"
+                                             MinHeight="28" Height="28" Padding="8,0" BorderThickness="0" ToolTip="Theo hệ thống (System)"
+                                             Command="{Binding SetThemeCommand}" CommandParameter="System">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconMonitor}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="14" Height="14" />
+                                </RadioButton>
+                                <RadioButton GroupName="TopTheme" IsChecked="{Binding IsLightTheme, Mode=OneWay}" Style="{StaticResource PhaseChoiceRadioStyle}"
+                                             MinHeight="28" Height="28" Padding="8,0" BorderThickness="0" ToolTip="Sáng (Light)"
+                                             Command="{Binding SetThemeCommand}" CommandParameter="Light">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconSun}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="14" Height="14" />
+                                </RadioButton>
+                                <RadioButton GroupName="TopTheme" IsChecked="{Binding IsDarkTheme, Mode=OneWay}" Style="{StaticResource PhaseChoiceRadioStyle}"
+                                             MinHeight="28" Height="28" Padding="8,0" BorderThickness="0" ToolTip="Tối (Dark)"
+                                             Command="{Binding SetThemeCommand}" CommandParameter="Dark">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconMoon}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="14" Height="14" />
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Height="32" Padding="10,0"
+                                Command="{Binding ToggleLanguageCommand}" ToolTip="Đổi ngôn ngữ (VI / EN)">
+                            <TextBlock Text="{Binding LanguageBadgeText}" FontFamily="{StaticResource MonoFont}" FontSize="12" FontWeight="Bold" />
+                        </Button>
+                    </StackPanel>
+                    <Border />
+                </DockPanel>
+            </Border>
+
+            <!-- Active View Content -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" />
+
+            <!-- Bottom Status Bar (28 DIP, real FFmpeg/GPU/Queue telemetry) -->
+            <Border Grid.Row="2" Background="{DynamicResource SurfaceBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="8" Height="8" Margin="0,0,7,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsFFmpegReady}" Value="True">
+                                            <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="{Binding FfmpegVersionText}" FontSize="11.5" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="  •  " FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconGpu}" Stroke="{DynamicResource PhaseVioletBrush}" Width="13" Height="13" Margin="0,0,5,0" />
+                        <TextBlock Text="{Binding HardwareSummaryText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding PendingQueueCount, StringFormat=Hàng đợi: {0}}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                                   Visibility="{Binding PendingQueueCount, Converter={StaticResource NullToVis}}" Margin="0,0,12,0" />
+                        <TextBlock Text="100% Local Offline" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Border />
+                </DockPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

@@ -5,6 +5,7 @@ using FrameForge.Application.Queue;
 using FrameForge.Application.Services;
 using FrameForge.Desktop.Services;
 using FrameForge.Domain.Entities;
+using FrameForge.Domain.Enums;
 
 namespace FrameForge.Desktop.ViewModels;
 
@@ -24,10 +25,27 @@ public sealed partial class MainViewModel : ObservableObject
 
     [ObservableProperty] private ObservableObject _currentViewModel;
     [ObservableProperty] private string _selectedNav = "Compress";
+    [ObservableProperty] private bool _isSidebarExpanded = true;
+    [ObservableProperty] private double _sidebarWidth = 216;
     [ObservableProperty] private bool _isFFmpegReady;
     [ObservableProperty] private string _ffmpegVersionText = "Đang kiểm tra FFmpeg...";
     [ObservableProperty] private string _hardwareSummaryText = string.Empty;
     [ObservableProperty] private int _pendingQueueCount;
+    [ObservableProperty] private ThemePreference _activeTheme = ThemePreference.System;
+    [ObservableProperty] private LanguagePreference _activeLanguage = LanguagePreference.Vietnamese;
+
+    public bool IsLightTheme => ActiveTheme == ThemePreference.Light;
+    public bool IsDarkTheme => ActiveTheme == ThemePreference.Dark;
+    public bool IsSystemTheme => ActiveTheme == ThemePreference.System;
+    public string LanguageBadgeText => ActiveLanguage == LanguagePreference.English ? "EN" : "VI";
+    public bool ShowDecorativeLayers => !ThemeAndLocalizationManager.IsHighContrast;
+
+    public bool IsCompressNav => SelectedNav == "Compress";
+    public bool IsCutSplitNav => SelectedNav == "CutSplit";
+    public bool IsConvertNav => SelectedNav == "Convert";
+    public bool IsQueueNav => SelectedNav == "Queue";
+    public bool IsHistoryNav => SelectedNav == "History";
+    public bool IsSettingsNav => SelectedNav == "Settings";
 
     public MainViewModel(
         IEncoderDetectionService encoderDetection,
@@ -69,10 +87,34 @@ public sealed partial class MainViewModel : ObservableObject
         _queueManager.CancelAll();
     }
 
+    partial void OnSelectedNavChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsCompressNav));
+        OnPropertyChanged(nameof(IsCutSplitNav));
+        OnPropertyChanged(nameof(IsConvertNav));
+        OnPropertyChanged(nameof(IsQueueNav));
+        OnPropertyChanged(nameof(IsHistoryNav));
+        OnPropertyChanged(nameof(IsSettingsNav));
+    }
+
+    partial void OnActiveThemeChanged(ThemePreference value)
+    {
+        OnPropertyChanged(nameof(IsLightTheme));
+        OnPropertyChanged(nameof(IsDarkTheme));
+        OnPropertyChanged(nameof(IsSystemTheme));
+    }
+
+    partial void OnActiveLanguageChanged(LanguagePreference value)
+    {
+        OnPropertyChanged(nameof(LanguageBadgeText));
+    }
+
     public async Task InitializeAsync()
     {
         _tempFileManager.CleanupStaleTempFiles();
         var settings = await _settingsService.LoadAsync();
+        ActiveTheme = settings.Theme;
+        ActiveLanguage = settings.Language;
         ThemeAndLocalizationManager.ApplyTheme(settings.Theme);
         ThemeAndLocalizationManager.ApplyLanguage(settings.Language);
 
@@ -86,6 +128,40 @@ public sealed partial class MainViewModel : ObservableObject
         RefreshQueueBadge();
     }
 
+    [RelayCommand]
+    private void ToggleSidebar()
+    {
+        IsSidebarExpanded = !IsSidebarExpanded;
+        SidebarWidth = IsSidebarExpanded ? 216 : 64;
+    }
+
+    [RelayCommand]
+    private async Task SetThemeAsync(string themeName)
+    {
+        if (!Enum.TryParse<ThemePreference>(themeName, out var pref)) return;
+        ActiveTheme = pref;
+        SettingsVm.SelectedTheme = pref;
+        ThemeAndLocalizationManager.ApplyTheme(pref);
+
+        var current = await _settingsService.LoadAsync();
+        await _settingsService.SaveAsync(current with { Theme = pref });
+    }
+
+    [RelayCommand]
+    private async Task ToggleLanguageAsync()
+    {
+        var next = ActiveLanguage == LanguagePreference.Vietnamese
+            ? LanguagePreference.English
+            : LanguagePreference.Vietnamese;
+
+        ActiveLanguage = next;
+        SettingsVm.SelectedLanguage = next;
+        ThemeAndLocalizationManager.ApplyLanguage(next);
+
+        var current = await _settingsService.LoadAsync();
+        await _settingsService.SaveAsync(current with { Language = next });
+    }
+
     private void OnEnvironmentRefreshed(FFmpegEnvironmentStatus env)
     {
         System.Windows.Application.Current?.Dispatcher.Invoke(() =>
@@ -93,7 +169,7 @@ public sealed partial class MainViewModel : ObservableObject
             IsFFmpegReady = env.IsReady;
             FfmpegVersionText = env.IsReady ? $"FFmpeg {env.Version}" : "Chưa tìm thấy FFmpeg";
             var hwList = env.Encoders
-                .Where(e => e.IsAvailable && e.Hardware != Domain.Enums.HardwarePreference.Cpu)
+                .Where(e => e.IsAvailable && e.Hardware != HardwarePreference.Cpu)
                 .Select(e => e.Hardware.ToString())
                 .Distinct()
                 .ToList();
@@ -110,11 +186,11 @@ public sealed partial class MainViewModel : ObservableObject
     private void RefreshQueueBadge()
     {
         var count = _queueManager.GetSnapshot().Count(j =>
-            j.Status is Domain.Enums.JobStatus.Pending
-                     or Domain.Enums.JobStatus.Analyzing
-                     or Domain.Enums.JobStatus.Compressing
-                     or Domain.Enums.JobStatus.Validating
-                     or Domain.Enums.JobStatus.Retrying);
+            j.Status is JobStatus.Pending
+                     or JobStatus.Analyzing
+                     or JobStatus.Compressing
+                     or JobStatus.Validating
+                     or JobStatus.Retrying);
         System.Windows.Application.Current?.Dispatcher.Invoke(() => PendingQueueCount = count);
     }
 

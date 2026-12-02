@@ -6,357 +6,420 @@
              DragOver="OnFileDragOver"
              Focusable="True"
              KeyDown="OnKeyDown">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20">
-        <StackPanel MaxWidth="980" HorizontalAlignment="Stretch">
-            <!-- Header -->
-            <StackPanel Margin="0,0,0,14">
-                <TextBlock Text="{DynamicResource CutSplitHeader}" Style="{StaticResource PageTitleStyle}" />
-                <TextBlock Text="{DynamicResource CutSplitSubtitle}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" TextWrapping="Wrap" />
-            </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-            <!-- Drop Zone -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}"
-                    BorderThickness="1.5" BorderBrush="{DynamicResource AccentBrush}" Background="{DynamicResource AccentSoftBgBrush}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Kéo thả video cần cắt/chia hoặc nhiều video để ghép" FontSize="15" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding SourceMedia.FileName, TargetNullValue=Chưa chọn video nguồn}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
-                    </StackPanel>
-                    <Button Grid.Column="1" Content="{DynamicResource BtnSelectFiles}" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding BrowseSourceCommand}" />
-                </Grid>
-            </Border>
-
-            <!-- Error Banner -->
-            <Border Margin="{StaticResource SectionMargin}" Padding="14,10" CornerRadius="{StaticResource RadiusSm}"
-                    Background="{DynamicResource DangerSoftBgBrush}" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1"
-                    Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}">
-                <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" FontWeight="Medium" />
-            </Border>
-
-            <!-- Preview & Timeline Card -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}"
-                    Visibility="{Binding SourceMedia, Converter={StaticResource NullToVis}}">
-                <StackPanel>
-                    <Grid Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="320" />
-                            <ColumnDefinition Width="16" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Video Preview (MediaElement + Thumbnail fallback) -->
-                        <Border Grid.Column="0" Height="180" CornerRadius="6" Background="#0F172A" ClipToBounds="True">
-                            <Grid>
-                                <Image Source="{Binding PreviewThumbnailPath}" Stretch="Uniform" />
-                                <MediaElement x:Name="PreviewPlayer" LoadedBehavior="Manual" UnloadedBehavior="Close" ScrubbingEnabled="True"
-                                              Stretch="Uniform" MediaFailed="OnMediaPreviewFailed" />
-                            </Grid>
-                        </Border>
-
-                        <!-- Metadata & Quick In/Out -->
-                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding SourceMedia.FileName}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                            <WrapPanel Margin="0,6,0,10">
-                                <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="4" Background="{DynamicResource SurfaceSecondaryBgBrush}">
-                                    <TextBlock Text="{Binding SourceMedia.FileSizeBytes, Converter={StaticResource FileSizeConverter}}" FontFamily="{StaticResource MonoFont}" FontSize="12" />
-                                </Border>
-                                <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="4" Background="{DynamicResource SurfaceSecondaryBgBrush}">
-                                    <TextBlock Text="{Binding SourceMedia.Duration, Converter={StaticResource DurationConverter}}" FontFamily="{StaticResource MonoFont}" FontSize="12" />
-                                </Border>
-                                <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="4" Background="{DynamicResource SurfaceSecondaryBgBrush}">
-                                    <TextBlock Text="{Binding SourceMedia.ResolutionLabel}" FontFamily="{StaticResource MonoFont}" FontSize="12" />
-                                </Border>
-                                <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="4" Background="{DynamicResource SurfaceSecondaryBgBrush}">
-                                    <TextBlock Text="{Binding SourceMedia.VideoCodec}" FontFamily="{StaticResource MonoFont}" FontSize="12" />
-                                </Border>
-                            </WrapPanel>
-
-                            <Grid Margin="0,0,0,8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="8" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Điểm đầu (In)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,3" />
-                                    <TextBox Text="{Binding InTimecode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" FontFamily="{StaticResource MonoFont}" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Điểm cuối (Out)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,3" />
-                                    <TextBox Text="{Binding OutTimecode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" FontFamily="{StaticResource MonoFont}" />
-                                </StackPanel>
-                            </Grid>
-
-                            <WrapPanel>
-                                <Button Content="Phát / Tạm dừng" Click="OnTogglePlayClick" Style="{StaticResource SecondaryButtonStyle}" Height="30" Margin="0,0,6,4" />
-                                <Button Content="Đặt In (I)" Command="{Binding SetInFromPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Margin="0,0,6,4" />
-                                <Button Content="Đặt Out (O)" Command="{Binding SetOutFromPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Margin="0,0,6,4" />
-                                <Button Content="+ Thêm đoạn" Command="{Binding AddManualSegmentCommand}" Style="{StaticResource PrimaryButtonStyle}" Height="30" Margin="0,0,6,4" />
-                            </WrapPanel>
-                        </StackPanel>
-                    </Grid>
-
-                    <!-- Seek Slider -->
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Slider x:Name="SeekSlider" Minimum="0" Maximum="{Binding DurationSeconds}" Value="{Binding PlayheadSeconds, Mode=TwoWay}"
-                                ValueChanged="OnSeekSliderChanged" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding PlayheadText}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="12,0,0,0" VerticalAlignment="Center" />
-                    </Grid>
+        <!-- Phaseframe Studio 2.1 Geometric Header -->
+        <Border Grid.Row="0" Background="{DynamicResource PhaseHeaderGradientBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MinHeight="92">
+            <Grid ClipToBounds="True">
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseAmbientGlowBrush}" />
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseHeaderPatternBrush}" Opacity="0.68" />
+                <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseHeaderVeilBrush}" />
+                <StackPanel Margin="24,16" VerticalAlignment="Center" MaxWidth="720" HorizontalAlignment="Left">
+                    <TextBlock Text="{DynamicResource CutSplitHeader}" Style="{StaticResource PhasePageHeadingStyle}" />
+                    <TextBlock Text="{DynamicResource CutSplitSubtitle}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" TextWrapping="Wrap" />
                 </StackPanel>
-            </Border>
+            </Grid>
+        </Border>
 
-            <!-- Split Mode & Processing Configuration -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
-                <StackPanel>
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Phương thức chia" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <ComboBox ItemsSource="{Binding SplitMethods}" SelectedItem="{Binding SelectedMethod}" Style="{StaticResource ModernComboBoxStyle}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Chế độ xử lý" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <ComboBox ItemsSource="{Binding ProcessingModes}" SelectedItem="{Binding SelectedProcessingMode}" Style="{StaticResource ModernComboBoxStyle}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="4">
-                            <TextBlock Text="Container đầu ra" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <ComboBox ItemsSource="{Binding Containers}" SelectedItem="{Binding SelectedContainer}" Style="{StaticResource ModernComboBoxStyle}" />
-                        </StackPanel>
+        <!-- Scrollable Workspace -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,18">
+            <StackPanel MaxWidth="1120" HorizontalAlignment="Stretch">
+                <!-- Dark Import Hero -->
+                <Border Style="{StaticResource PhaseDropSurfaceStyle}" MinHeight="104" Margin="{StaticResource SectionMargin}">
+                    <Grid ClipToBounds="True">
+                        <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseImportPatternBrush}" Opacity="0.78" />
+                        <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseVioletHaloBrush}" />
+                        <Border Style="{StaticResource PhasePatternLayerStyle}" Background="{DynamicResource PhaseHeroVeilBrush}" />
+                        <Grid Margin="20,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="42" Height="42" CornerRadius="10" Background="#2B2446" BorderBrush="{DynamicResource PhaseHeroBorderBrush}" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Center">
+                                <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconCut}" Stroke="{DynamicResource PhaseBrandCitronBrush}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="Kéo thả video cần cắt/chia hoặc nhiều video để ghép" FontSize="15" FontWeight="SemiBold" Style="{StaticResource PhaseOnDarkTextStyle}" />
+                                <TextBlock Text="{Binding SourceMedia.FileName, TargetNullValue=Chưa chọn video nguồn}" FontSize="12.5" Style="{StaticResource PhaseOnDarkMutedTextStyle}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Content="{DynamicResource BtnSelectFiles}" Style="{StaticResource PhasePrimaryButtonStyle}" Command="{Binding BrowseSourceCommand}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </Grid>
                     </Grid>
+                </Border>
 
-                    <!-- Size Presets (only visible for ByFileSize) -->
-                    <StackPanel Visibility="{Binding IsFileSizeMethod, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
-                        <TextBlock Text="Giới hạn dung lượng mỗi phần (hệ thập phân: 20 MB = 20,000,000 bytes)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
-                        <WrapPanel>
-                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 10 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="10" />
-                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 20 MB" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="20" />
-                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 25 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="25" />
-                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 50 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="50" />
-                            <RadioButton GroupName="SplitSizeChip" Content="&lt; 100 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="100" />
-                            <RadioButton GroupName="SplitSizeChip" Content="Tùy chỉnh (MB)" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="Custom" />
-                        </WrapPanel>
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsCustomSizeSelected, Converter={StaticResource BoolToVis}}" Margin="0,2,0,0">
-                            <TextBlock Text="Dung lượng tối đa mỗi phần (MB):" VerticalAlignment="Center" Style="{StaticResource MutedTextStyle}" Margin="0,0,8,0" />
-                            <TextBox Text="{Binding CustomMaxMb, UpdateSourceTrigger=PropertyChanged}" Width="110" Style="{StaticResource ModernTextBoxStyle}" />
-                        </StackPanel>
-                    </StackPanel>
+                <!-- Error Banner -->
+                <Border Margin="{StaticResource SectionMargin}" Padding="14,10" CornerRadius="8"
+                        Background="{DynamicResource DangerSoftBgBrush}" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1"
+                        Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}">
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                </Border>
 
-                    <!-- Method-specific Parameters + Optional Compression Preset -->
-                    <WrapPanel Margin="0,0,0,10">
-                        <StackPanel Width="210" Margin="0,0,12,6" Visibility="{Binding IsDurationMethod, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Thời lượng/đoạn (HH:mm:ss)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <TextBox Text="{Binding DurationPerPartText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
-                        </StackPanel>
-                        <StackPanel Width="160" Margin="0,0,12,6" Visibility="{Binding IsCountMethod, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Số phần (N)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <TextBox Text="{Binding RequestedPartCount, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
-                        </StackPanel>
-                        <StackPanel Width="250" Margin="0,0,12,6" Visibility="{Binding IsPresetRelevant, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Preset (khi nén)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
-                            <ComboBox ItemsSource="{Binding AvailablePresets}" SelectedItem="{Binding SelectedCompressPreset}" DisplayMemberPath="Name" Style="{StaticResource ModernComboBoxStyle}" />
-                        </StackPanel>
-                    </WrapPanel>
+                <!-- Dark Studio Preview & Timeline Surface (dark in both Light & Dark themes) -->
+                <Border Style="{StaticResource PhaseTimelineSurfaceStyle}" Padding="16" Margin="{StaticResource SectionMargin}"
+                        Visibility="{Binding SourceMedia, Converter={StaticResource NullToVis}}">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="360" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                    <!-- Detection Controls (only visible for Scene/Silence/Black detection) -->
-                    <WrapPanel Margin="0,0,0,10" Visibility="{Binding IsDetectionMethod, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="Ngưỡng dò:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
-                        <TextBox Text="{Binding DetectionThreshold, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="30" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
-                        <TextBlock Text="Min (s):" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
-                        <TextBox Text="{Binding DetectionMinDuration, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="30" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
-                        <Button Content="Chạy dò cảnh/im lặng/đen" Command="{Binding DetectIntervalsCommand}" Style="{StaticResource PrimaryButtonStyle}" Height="30" Margin="0,0,8,0" />
-                    </WrapPanel>
+                            <!-- Dark Video Viewport -->
+                            <Border Grid.Column="0" Height="200" CornerRadius="8" Background="{DynamicResource PhaseMediaMatteBrush}" BorderBrush="{DynamicResource PhaseTimelineGridBrush}" BorderThickness="1" ClipToBounds="True">
+                                <Grid>
+                                    <Image Source="{Binding PreviewThumbnailPath}" Stretch="Uniform" />
+                                    <MediaElement x:Name="PreviewPlayer" LoadedBehavior="Manual" UnloadedBehavior="Close" ScrubbingEnabled="True"
+                                                  Stretch="Uniform" MediaFailed="OnMediaPreviewFailed" />
+                                </Grid>
+                            </Border>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="8" />
-                            <ColumnDefinition Width="120" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBox Grid.Column="0" Text="{Binding CustomOutputFolder, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" ToolTip="Thư mục xuất (để trống = cùng thư mục gốc)" />
-                        <TextBox Grid.Column="2" Text="{Binding OutputSuffix, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" ToolTip="Hậu tố tên tệp" />
-                        <Button Grid.Column="3" Content="Thư mục..." Command="{Binding BrowseOutputFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0" />
-                        <Button Grid.Column="4" Content="Mặc định" Command="{Binding ClearOutputFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="6,0,0,0" />
-                    </Grid>
-                </StackPanel>
-            </Border>
+                            <!-- Metadata & Playback / In-Out Controls on Dark Studio Surface -->
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SourceMedia.FileName}" FontSize="15" FontWeight="SemiBold" Style="{StaticResource PhaseOnDarkTextStyle}" TextTrimming="CharacterEllipsis" />
+                                <WrapPanel Margin="0,8,0,12">
+                                    <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="6" Background="#252438">
+                                        <TextBlock Text="{Binding SourceMedia.FileSizeBytes, Converter={StaticResource FileSizeConverter}}" Style="{StaticResource PhaseTimecodeStyle}" />
+                                    </Border>
+                                    <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="6" Background="#252438">
+                                        <TextBlock Text="{Binding SourceMedia.Duration, Converter={StaticResource DurationConverter}}" Style="{StaticResource PhaseTimecodeStyle}" />
+                                    </Border>
+                                    <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="6" Background="#252438">
+                                        <TextBlock Text="{Binding SourceMedia.ResolutionLabel}" Style="{StaticResource PhaseTimecodeStyle}" />
+                                    </Border>
+                                    <Border Padding="8,3" Margin="0,0,6,4" CornerRadius="6" Background="#30264D">
+                                        <TextBlock Text="{Binding SourceMedia.VideoCodec}" Style="{StaticResource PhaseTimecodeStyle}" Foreground="{DynamicResource PhaseBrandMineralVioletBrush}" />
+                                    </Border>
+                                </WrapPanel>
 
-            <!-- Segment List & Tools -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}">
-                <StackPanel>
-                    <DockPanel Margin="0,0,0,10">
-                        <TextBlock Text="Danh sách đoạn cắt" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
-                        <WrapPanel HorizontalAlignment="Right">
-                            <Button Content="Chia tại playhead (S)" Command="{Binding SplitAtPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="+ Marker (M)" Command="{Binding AddMarkerAtPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Đảo vùng chọn" Command="{Binding InvertSegmentsCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Gộp chồng lấn" Command="{Binding MergeOverlappingCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Undo" Command="{Binding UndoCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Redo" Command="{Binding RedoCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Xuất EDL JSON" Command="{Binding ExportEdlJsonCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Xuất CSV" Command="{Binding ExportEdlCsvCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                            <Button Content="Nhập EDL" Command="{Binding ImportEdlJsonCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="28" Margin="4,0,0,4" />
-                        </WrapPanel>
-                    </DockPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Điểm đầu (In)" Style="{StaticResource PhaseOnDarkMutedTextStyle}" FontSize="12" Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding InTimecode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" FontFamily="{StaticResource MonoFont}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Điểm cuối (Out)" Style="{StaticResource PhaseOnDarkMutedTextStyle}" FontSize="12" Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding OutTimecode, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" FontFamily="{StaticResource MonoFont}" />
+                                    </StackPanel>
+                                </Grid>
 
-                    <ItemsControl ItemsSource="{Binding Segments}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Padding="10,7" Margin="0,0,0,6" CornerRadius="6" Background="{DynamicResource SurfaceSecondaryBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="120" />
-                                            <ColumnDefinition Width="210" />
-                                            <ColumnDefinition Width="90" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                        <TextBox Grid.Column="1" Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="6,0" VerticalContentAlignment="Center" Margin="0,0,8,0" />
-                                        <TextBlock Grid.Column="2" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center">
-                                            <Run Text="{Binding StartText, Mode=OneWay}" />
-                                            <Run Text=" → " />
-                                            <Run Text="{Binding EndText, Mode=OneWay}" />
-                                        </TextBlock>
-                                        <TextBlock Grid.Column="3" Text="{Binding EstimatedSizeText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
-                                        <TextBlock Grid.Column="4" Text="{Binding WarningText, Mode=OneWay}" FontSize="11.5" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0" />
-                                        <StackPanel Grid.Column="5" Orientation="Horizontal">
-                                            <Button Content="▶" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.SeekToSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" ToolTip="Nhảy tới mốc đầu đoạn" />
-                                            <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
-                                            <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
-                                            <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                <WrapPanel>
+                                    <Button Click="OnTogglePlayClick" Style="{StaticResource PhasePrimaryButtonStyle}" Height="32" MinHeight="32" Padding="12,0" Margin="0,0,8,4">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconPlay}" Stroke="{DynamicResource AccentTextBrush}" Width="14" Height="14" Margin="0,0,6,0" />
+                                            <TextBlock Text="Phát / Tạm dừng" />
                                         </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                                    </Button>
+                                    <Button Content="Đặt In (I)" Command="{Binding SetInFromPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,6,4" />
+                                    <Button Content="Đặt Out (O)" Command="{Binding SetOutFromPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,6,4" />
+                                    <Button Content="+ Thêm đoạn" Command="{Binding AddManualSegmentCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="32" Margin="0,0,6,4" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
 
-                    <TextBlock Text="{Binding PlanSummaryText}" Style="{StaticResource BodyTextStyle}" FontWeight="Medium" Margin="0,6,0,10" TextWrapping="Wrap" />
-
-                    <!-- Stream / Track Selection -->
-                    <Expander Header="Chọn Track Video / Âm thanh / Phụ đề" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12">
-                        <ItemsControl ItemsSource="{Binding Streams}" Margin="0,8,0,0">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Summary}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </Expander>
-
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Xuất các đoạn" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartExportCommand}" IsEnabled="{Binding IsProcessing, Converter={StaticResource InvBool}}" Margin="0,0,10,0" />
-                        <Button Content="{DynamicResource BtnAddToQueue}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddSplitToQueueCommand}" Margin="0,0,10,0" />
-                        <Button Content="{DynamicResource BtnCancel}" Style="{StaticResource DangerButtonStyle}" Command="{Binding CancelCommand}" Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <!-- Progress -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}" Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}">
-                <StackPanel>
-                    <TextBlock Text="{Binding ProgressStatusText}" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8" />
-                    <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100" Style="{StaticResource ModernProgressBarStyle}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Verified Split Results -->
-            <Border Style="{StaticResource CardBorderStyle}" Margin="{StaticResource SectionMargin}"
-                    BorderBrush="{DynamicResource SuccessBrush}" Background="{DynamicResource SuccessSoftBgBrush}"
-                    Visibility="{Binding ManifestPath, Converter={StaticResource NullToVis}}">
-                <StackPanel>
-                    <DockPanel Margin="0,0,0,8">
-                        <TextBlock Text="{Binding ProgressStatusText}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
-                        <Button Content="Mở Manifest JSON" HorizontalAlignment="Right" Style="{StaticResource SecondaryButtonStyle}" Height="30"
-                                Command="{Binding OpenOutputFileCommand}" CommandParameter="{Binding ManifestPath}" />
-                    </DockPanel>
-                    <ItemsControl ItemsSource="{Binding ExportedParts}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Margin="0,3">
+                        <!-- Timeline Seek Bar & Timecode -->
+                        <Border Background="#12121B" BorderBrush="{DynamicResource PhaseTimelineGridBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel>
+                                <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding OutputPath}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" />
-                                    <TextBlock Grid.Column="1" Text="{Binding SizeBytes, Mode=OneWay, Converter={StaticResource FileSizeConverter}}" FontFamily="{StaticResource MonoFont}" Margin="10,0" VerticalAlignment="Center" />
-                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                        <Button Content="Mở" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenOutputFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputPath}" Margin="0,0,4,0" />
-                                        <Button Content="Thư mục" Height="26" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenOutputFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputPath}" />
-                                    </StackPanel>
+                                    <Slider x:Name="SeekSlider" Minimum="0" Maximum="{Binding DurationSeconds}" Value="{Binding PlayheadSeconds, Mode=TwoWay}"
+                                            ValueChanged="OnSeekSliderChanged" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding PlayheadText}" Style="{StaticResource PhaseTimecodeStyle}" Foreground="{DynamicResource PhaseTimelinePlayheadBrush}" FontWeight="Bold" Margin="14,0,0,0" VerticalAlignment="Center" />
                                 </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </Border>
 
-            <!-- Concat / Merge Section (P1) -->
-            <Expander Header="Ghép nhiều video (Concat / Merge)" IsExpanded="False" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold">
-                <Border Style="{StaticResource CardBorderStyle}" Margin="0,8,0,0">
+                                <!-- Visual Segment Strip on Dark Timeline -->
+                                <ItemsControl ItemsSource="{Binding Segments}" Margin="0,8,0,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton GroupName="TimelineSegBar" Style="{StaticResource PhaseTimelineSegmentStyle}" Margin="2,0"
+                                                         Command="{Binding DataContext.SeekToSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                         CommandParameter="{Binding Id}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Label, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource PhaseSegmentTextBrush}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding DurationText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource PhaseTimelineRulerBrush}" />
+                                                </StackPanel>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Split Method & Processing Configuration (Progressive Disclosure) -->
+                <Border Style="{StaticResource PhasePanelStyle}" Margin="{StaticResource SectionMargin}">
                     <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Phương thức chia" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding SplitMethods}" SelectedItem="{Binding SelectedMethod}" Style="{StaticResource ModernComboBoxStyle}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Chế độ xử lý" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding ProcessingModes}" SelectedItem="{Binding SelectedProcessingMode}" Style="{StaticResource ModernComboBoxStyle}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Container đầu ra" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding Containers}" SelectedItem="{Binding SelectedContainer}" Style="{StaticResource ModernComboBoxStyle}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Size Presets (only visible for ByFileSize) -->
+                        <StackPanel Visibility="{Binding IsFileSizeMethod, Converter={StaticResource BoolToVis}}" Margin="0,0,0,8">
+                            <TextBlock Text="Giới hạn dung lượng mỗi phần (hệ thập phân: 20 MB = 20,000,000 bytes)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <RadioButton GroupName="SplitSizeChip" Content="&lt; 10 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="10" />
+                                <RadioButton GroupName="SplitSizeChip" Content="&lt; 20 MB" IsChecked="True" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="20" />
+                                <RadioButton GroupName="SplitSizeChip" Content="&lt; 25 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="25" />
+                                <RadioButton GroupName="SplitSizeChip" Content="&lt; 50 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="50" />
+                                <RadioButton GroupName="SplitSizeChip" Content="&lt; 100 MB" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="100" />
+                                <RadioButton GroupName="SplitSizeChip" Content="Tùy chỉnh (MB)" Style="{StaticResource TargetChipRadioStyle}" Command="{Binding SelectSizeChipCommand}" CommandParameter="Custom" />
+                            </WrapPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsCustomSizeSelected, Converter={StaticResource BoolToVis}}" Margin="0,2,0,0">
+                                <TextBlock Text="Dung lượng tối đa mỗi phần (MB):" VerticalAlignment="Center" Style="{StaticResource MutedTextStyle}" Margin="0,0,8,0" />
+                                <TextBox Text="{Binding CustomMaxMb, UpdateSourceTrigger=PropertyChanged}" Width="110" Style="{StaticResource ModernTextBoxStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Method-specific Parameters + Optional Compression Preset -->
                         <WrapPanel Margin="0,0,0,10">
-                            <Button Content="+ Thêm video ghép..." Command="{Binding AddConcatFilesCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
-                            <Button Content="Kiểm tra tương thích" Command="{Binding RunConcatPreflightCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
-                            <TextBox Text="{Binding ConcatOutputName, UpdateSourceTrigger=PropertyChanged}" Width="180" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,8,0" ToolTip="Tên tệp đầu ra" />
-                            <Button Content="Ghép video" Command="{Binding StartConcatCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                            <StackPanel Width="210" Margin="0,0,12,6" Visibility="{Binding IsDurationMethod, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Thời lượng/đoạn (HH:mm:ss)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <TextBox Text="{Binding DurationPerPartText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                            </StackPanel>
+                            <StackPanel Width="160" Margin="0,0,12,6" Visibility="{Binding IsCountMethod, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Số phần (N)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <TextBox Text="{Binding RequestedPartCount, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" />
+                            </StackPanel>
+                            <StackPanel Width="260" Margin="0,0,12,6" Visibility="{Binding IsPresetRelevant, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Preset (khi nén)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding AvailablePresets}" SelectedItem="{Binding SelectedCompressPreset}" DisplayMemberPath="Name" Style="{StaticResource ModernComboBoxStyle}" />
+                            </StackPanel>
                         </WrapPanel>
 
-                        <CheckBox IsChecked="{Binding ConcatNormalizeIfIncompatible}" Content="Tự động chuẩn hóa (re-encode) nếu các video khác codec/độ phân giải/audio" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                        <!-- Detection Controls -->
+                        <WrapPanel Margin="0,0,0,10" Visibility="{Binding IsDetectionMethod, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Ngưỡng dò:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding DetectionThreshold, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="32" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
+                            <TextBlock Text="Min (s):" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding DetectionMinDuration, UpdateSourceTrigger=PropertyChanged}" Width="64" Height="32" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,10,0" />
+                            <Button Content="Chạy dò cảnh/im lặng/đen" Command="{Binding DetectIntervalsCommand}" Style="{StaticResource PhasePrimaryButtonStyle}" Height="32" MinHeight="32" Margin="0,0,8,0" />
+                        </WrapPanel>
 
-                        <ItemsControl ItemsSource="{Binding ConcatFiles}" Margin="0,0,0,8">
+                        <!-- Output Folder & Suffix -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding CustomOutputFolder, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" ToolTip="Thư mục xuất (để trống = cùng thư mục gốc)" />
+                            <TextBox Grid.Column="2" Text="{Binding OutputSuffix, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" ToolTip="Hậu tố tên tệp" />
+                            <Button Grid.Column="3" Content="Thư mục..." Command="{Binding BrowseOutputFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0" />
+                            <Button Grid.Column="4" Content="Mặc định" Command="{Binding ClearOutputFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="6,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Segment List & Tools -->
+                <Border Style="{StaticResource PhasePanelStyle}" Margin="{StaticResource SectionMargin}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Danh sách đoạn cắt" Style="{StaticResource PhaseSectionHeadingStyle}" VerticalAlignment="Center" />
+                            <WrapPanel HorizontalAlignment="Right">
+                                <Button Content="Chia tại playhead (S)" Command="{Binding SplitAtPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Content="+ Marker (M)" Command="{Binding AddMarkerAtPlayheadCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Content="Đảo vùng chọn" Command="{Binding InvertSegmentsCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Content="Gộp chồng lấn" Command="{Binding MergeOverlappingCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Command="{Binding UndoCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Width="32" Padding="0" Margin="4,0,0,4" ToolTip="Undo (Ctrl+Z)">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconUndo}" Stroke="{DynamicResource TextPrimaryBrush}" Width="14" Height="14" />
+                                </Button>
+                                <Button Command="{Binding RedoCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Width="32" Padding="0" Margin="4,0,0,4" ToolTip="Redo (Ctrl+Y)">
+                                    <Path Style="{StaticResource PhaseIconPathStyle}" Data="{StaticResource PhaseIconRedo}" Stroke="{DynamicResource TextPrimaryBrush}" Width="14" Height="14" />
+                                </Button>
+                                <Button Content="EDL JSON" Command="{Binding ExportEdlJsonCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Content="CSV" Command="{Binding ExportEdlCsvCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                                <Button Content="Nhập EDL" Command="{Binding ImportEdlJsonCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" Margin="4,0,0,4" />
+                            </WrapPanel>
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Segments}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Margin="0,2">
+                                    <Border Padding="10,7" Margin="0,0,0,6" CornerRadius="8" Background="{DynamicResource SurfaceSecondaryBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="125" />
+                                                <ColumnDefinition Width="210" />
+                                                <ColumnDefinition Width="95" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox Grid.Column="1" Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Height="28" Padding="6,0" Margin="0,0,8,0" />
+                                            <TextBlock Grid.Column="2" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center">
+                                                <Run Text="{Binding StartText, Mode=OneWay}" />
+                                                <Run Text=" → " />
+                                                <Run Text="{Binding EndText, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="3" Text="{Binding EstimatedSizeText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding WarningText, Mode=OneWay}" FontSize="11.5" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0" />
+                                            <StackPanel Grid.Column="5" Orientation="Horizontal">
+                                                <Button Content="▶" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.SeekToSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" ToolTip="Nhảy tới mốc đầu đoạn" />
+                                                <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                                <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveSegmentDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" Margin="0,0,4,0" />
+                                                <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveSegmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Stream / Track Selection -->
+                        <Expander Header="Chọn Track Video / Âm thanh / Phụ đề" Margin="0,6,0,0">
+                            <ItemsControl ItemsSource="{Binding Streams}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Summary}" Margin="0,2" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+
+                <!-- Progress -->
+                <Border Style="{StaticResource PhasePanelStyle}" Margin="{StaticResource SectionMargin}" Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ProgressStatusText}" Style="{StaticResource PhaseSectionHeadingStyle}" Margin="0,0,0,8" />
+                        <ProgressBar Value="{Binding ProgressPercent}" Minimum="0" Maximum="100" Style="{StaticResource ModernProgressBarStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Verified Split Results -->
+                <Border Style="{StaticResource PhasePanelStyle}" Margin="{StaticResource SectionMargin}"
+                        BorderBrush="{DynamicResource SuccessBrush}" Background="{DynamicResource SuccessSoftBgBrush}"
+                        Visibility="{Binding ManifestPath, Converter={StaticResource NullToVis}}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="{Binding ProgressStatusText}" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                            <Button Content="Mở Manifest JSON" HorizontalAlignment="Right" Style="{StaticResource SecondaryButtonStyle}" Height="30"
+                                    Command="{Binding OpenOutputFileCommand}" CommandParameter="{Binding ManifestPath}" />
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding ExportedParts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" />
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                            <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
-                                            <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
-                                            <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveConcatFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <TextBlock Grid.Column="0" Text="{Binding OutputPath}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" />
+                                        <TextBlock Grid.Column="1" Text="{Binding SizeBytes, Mode=OneWay, Converter={StaticResource FileSizeConverter}}" FontFamily="{StaticResource MonoFont}" Margin="10,0" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                            <Button Content="Mở" Height="28" Padding="10,0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenOutputFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputPath}" Margin="0,0,4,0" />
+                                            <Button Content="Thư mục" Height="28" Padding="10,0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.OpenOutputFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding OutputPath}" />
                                         </StackPanel>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-
-                        <TextBlock Text="{Binding ConcatStatusText}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" TextWrapping="Wrap" />
-                        <ItemsControl ItemsSource="{Binding PreflightMessages}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding StringFormat=• {0}}" Foreground="{DynamicResource WarningBrush}" FontSize="12" TextWrapping="Wrap" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-
-                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding ConcatOutputPath, Converter={StaticResource NullToVis}}">
-                            <Button Content="{DynamicResource BtnOpenVideo}" Command="{Binding OpenOutputFileCommand}" CommandParameter="{Binding ConcatOutputPath}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" />
-                            <Button Content="{DynamicResource BtnOpenFolder}" Command="{Binding OpenOutputFolderCommand}" CommandParameter="{Binding ConcatOutputPath}" Style="{StaticResource SecondaryButtonStyle}" />
-                        </StackPanel>
                     </StackPanel>
                 </Border>
-            </Expander>
-        </StackPanel>
-    </ScrollViewer>
+
+                <!-- Concat / Merge Section -->
+                <Expander Header="Ghép nhiều video (Concat / Merge)" IsExpanded="False" FontWeight="SemiBold">
+                    <Border Style="{StaticResource PhasePanelStyle}" Margin="0,8,0,0">
+                        <StackPanel>
+                            <WrapPanel Margin="0,0,0,10">
+                                <Button Content="+ Thêm video ghép..." Command="{Binding AddConcatFilesCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                                <Button Content="Kiểm tra tương thích" Command="{Binding RunConcatPreflightCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                                <TextBox Text="{Binding ConcatOutputName, UpdateSourceTrigger=PropertyChanged}" Width="180" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,8,0" ToolTip="Tên tệp đầu ra" />
+                                <Button Content="Ghép video" Command="{Binding StartConcatCommand}" Style="{StaticResource PhasePrimaryButtonStyle}" />
+                            </WrapPanel>
+
+                            <CheckBox IsChecked="{Binding ConcatNormalizeIfIncompatible}" Content="Tự động chuẩn hóa (re-encode) nếu các video khác codec/độ phân giải/audio" Margin="0,0,0,8" />
+
+                            <ItemsControl ItemsSource="{Binding ConcatFiles}" Margin="0,0,0,8">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                <Button Content="↑" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
+                                                <Button Content="↓" Width="28" Height="28" Padding="0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.MoveConcatDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="0,0,4,0" />
+                                                <Button Content="×" Width="28" Height="28" Padding="0" Style="{StaticResource DangerButtonStyle}" Command="{Binding DataContext.RemoveConcatFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Text="{Binding ConcatStatusText}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <ItemsControl ItemsSource="{Binding PreflightMessages}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat=• {0}}" Foreground="{DynamicResource WarningBrush}" FontSize="12" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding ConcatOutputPath, Converter={StaticResource NullToVis}}">
+                                <Button Content="{DynamicResource BtnOpenVideo}" Command="{Binding OpenOutputFileCommand}" CommandParameter="{Binding ConcatOutputPath}" Style="{StaticResource PhasePrimaryButtonStyle}" Margin="0,0,8,0" />
+                                <Button Content="{DynamicResource BtnOpenFolder}" Command="{Binding OpenOutputFolderCommand}" CommandParameter="{Binding ConcatOutputPath}" Style="{StaticResource SecondaryButtonStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Sticky Bottom Export Bar -->
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBgBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="24,12">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{DynamicResource BtnCancel}" Style="{StaticResource DangerButtonStyle}" Command="{Binding CancelCommand}" Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVis}}" Margin="0,0,10,0" />
+                    <Button Content="{DynamicResource BtnAddToQueue}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddSplitToQueueCommand}" Margin="0,0,10,0" />
+                    <Button Content="Xuất các đoạn" Style="{StaticResource PhasePrimaryButtonStyle}" Command="{Binding StartExportCommand}" IsEnabled="{Binding IsProcessing, Converter={StaticResource InvBool}}" />
+                </StackPanel>
+                <TextBlock Text="{Binding PlanSummaryText}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,16,0" />
+            </DockPanel>
+        </Border>
+    </Grid>
 </UserControl>
