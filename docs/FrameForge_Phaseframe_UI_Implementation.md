@@ -1,4 +1,4 @@
-# FrameForge — Phaseframe Studio UI 2.0
+# FrameForge — Phaseframe Studio UI 2.1
 
 Status: design resources staged; no live UI replacement yet. This document is the implementation contract for the coding agent. Preserve all existing multimedia behavior. The approved direction combines a dark studio timeline with a light productivity workspace and dark signature navigation. The screenshots are layout/visual inspiration, not a source of runtime controls, text, or fake data.
 
@@ -17,8 +17,8 @@ Typography: Segoe UI Variable / Segoe UI, Cascadia Mono / Consolas for timecodes
 Path: src/FrameForge.Desktop/DesignSystem/Phaseframe/
 - Colors.Light.xaml and Colors.Dark.xaml: full replacements for current Tokens/Colors.*; same legacy keys plus Phase* resources. All brushes editable, no images.
 - PhasePatterns.xaml: PhaseHeaderPatternBrush (wide diagonal geometry), PhaseImportPatternBrush (corner ribbons), PhaseSidebarPatternBrush (bottom accent), PhaseAccentPatternBrush (CTA right edge). DrawingBrush Viewbox uses design units and relative viewport; use separate overlay layer, no input interception. Adjust overlay opacity/height where necessary; do not place text over busy pattern.
-- PhaseIcons.xaml: Path data PhaseIconCompress/Cut/Convert/Queue/History/Settings/Folder/Import/Play/Pause/Target/Check/Plus/Chevron/Home/Clock/Layers.
-- PhaseStyles.xaml: optional keyed styles for panels, overlay layers, icons and on-dark labels.
+- PhaseIcons.xaml: 33 stroke geometries, including navigation, playback, timeline and theme icons (see section 8).
+- PhaseStyles.xaml: opt-in keyed styles for panels, overlays, icons, buttons, radio selection, timeline segments, inputs and typography (see section 8).
 - Vectors/*.svg: editable corresponding art for design tooling; use XAML at runtime, not rasterized screenshots.
 - design-tokens.json: tooling/layout reference. Preserve official XAML colors when synchronizing.
 
@@ -82,3 +82,40 @@ Known current files: App.xaml (view DataTemplates/resources), Services/ThemeAndL
 5. Update docs/DESIGN_SYSTEM.md to reflect adopted system after integration and add internal UI test report. Make future components reuse Phaseframe tokens. Preserve official branding assets and legally required notices. Commit only verified changes on main and report commit SHA, test results, screenshots, known limitations; non-force push as permitted. No GitHub Actions.
 
 Do not confuse these design assets with a completed UI implementation. Do not claim Windows build or tests passed without actually running them.
+
+## 8. Phaseframe 2.1 — native resource pack and execution order
+
+The two approved references are one design system, not two unrelated layouts: dark editing workspace and light compression workspace. The existing vector assets remain canonical. The additional resources below extend the same dictionaries; no raster wallpaper, AI-generated image, external renderer or screenshot is needed.
+
+### Resource map (checked-in paths)
+
+All paths below are relative to `src/FrameForge.Desktop/DesignSystem/Phaseframe/`.
+
+| Resource | Use |
+|---|---|
+| Colors.Light.xaml / Colors.Dark.xaml | Complete paired theme dictionaries; use one at a time. New selection, focus-on-dark, timeline grid, header and halo brushes. |
+| PhasePatterns.xaml | Header, import, sidebar and CTA patterns; new PhaseGlassFrameBrush for decorative sidebar footer (not logo). |
+| Vectors/glass-frame.svg | Editable counterpart of the decorative frame; not needed at WPF runtime. |
+| PhaseIcons.xaml | 33 stroke geometries; new playback, seek, zoom, delete, undo/redo, GPU, film, theme and fullscreen icons. |
+| PhaseStyles.xaml | Existing panel/icon/text styles plus opt-in PhasePrimaryButtonStyle, PhaseSecondaryButtonStyle, PhaseChoiceRadioStyle, PhaseNavRadioStyle, PhaseIconButtonStyle, PhaseTimelineSegmentStyle, PhaseDropSurfaceStyle, PhaseTimelineSurfaceStyle, PhaseInputStyle, PhaseComboStyle, PhaseCheckStyle, PhaseProgressStyle, PhasePageHeadingStyle, PhaseSectionHeadingStyle, PhaseTimecodeStyle. |
+| design-tokens.json | Theme solids, dimensions, typography, optional motion and effect guidance. XAML is authoritative. |
+
+### Composition recipe
+
+- Workspace: PhaseCanvasGradientBrush on root; optional PhaseAmbientGlowBrush on header, not the entire app. Card surfaces remain opaque enough for text.
+- Header: PhaseHeaderGradientBrush, then PhaseHeaderPatternBrush at 0.68 opacity, then PhaseHeaderVeilBrush to keep left 55% calm. Draw title/content last. Clip overlays to actual corner geometry or keep them within rectangular content bounds.
+- Import hero: PhaseDropSurfaceStyle, then PhaseImportPatternBrush at 0.8, optional PhaseVioletHaloBrush and PhaseCitronHaloBrush, PhaseHeroVeilBrush, real file picker/drag handlers last. Set every decorative layer IsHitTestVisible=False and Focusable=False. Dark hero uses on-dark text even in Light. Do not use a cloud icon as implication of network upload; local file picker only.
+- Sidebar: fixed dark PhaseSidebarGradientBrush in both themes. Use PhaseSidebarPatternBrush only on lower decorative region at 0.65; optional PhaseGlassFrameBrush, max 180 DIP, hidden when collapsed or low-height. Actual app icon and wordmark remain unchanged. No Pro upsell.
+- Controls: apply the new opt-in styles in actual views or migrate existing keyed styles using the same tokens; avoid parallel competing implicit styles. Use PhaseChoiceRadioStyle for size/preset selection, PhaseNavRadioStyle for nav, PhaseTimelineSegmentStyle for segment selection. Bind selection, enabled, commands, keyboard focus and state to real viewmodels; use check/indicator or text alongside color. For fixed dark surfaces use on-dark foregrounds and focus brush. PhaseNavRadioStyle has a dark base; add visible selection indicator and ensure focus outline contrasts on citron selection. PhaseInputStyle, PhaseComboStyle, PhaseCheckStyle and PhaseProgressStyle are starting styles retaining native control templates; verify default WPF popup/checkbox/slider/progress rendering under both themes and extend templates where needed, including PART_* names and validation. Do not claim complete theme coverage before testing.
+- Motion: static by default. Optional short opacity-only transitions (120–180 ms) on small layers if SystemParameters.ClientAreaAnimation and user settings allow; disable for High Contrast/reduced motion. No looping animations, animated gradients, full-window BlurEffect, live video decoration or shader dependency.
+- Timeline: use PhaseTimelineSurfaceStyle, PhaseTimelineMarkerBrush, PhaseTimelineGridBrush, PhaseTimelineWaveBrush, PhaseTimelinePlayheadBrush, PhaseTimecodeStyle, PhaseTimelineSegmentStyle. Timeline widths proportional to real segment durations; user can scroll/zoom; waveform/thumbnails generated by existing media pipeline only, with empty fallback. Display exact cap validation separate from estimates.
+
+### Execution checkpoints for coding agent
+
+1. Fetch main and check actual current code; run baseline local Windows build/test; do not create branches. At surveyed baseline App.xaml currently loads legacy Colors.Light.xaml and has only Compress/Convert/Queue/History/Settings DataTemplates; do not assume the Cut/Split module is already on remote. If it exists locally, preserve it; otherwise implement separately from the Smart Cut & Split specification, not a simulated timeline.
+2. Integrate paired colors, shared patterns/icons/styles once using section 4. Migrate typography keys to 26/16/14/12 DIP in the existing Tokens/TypographyAndSpacing.xaml or reuse matching Phase styles; do not maintain duplicate token authorities. Replace theme dictionary in place, preserve live language and preferences.
+3. Refactor shell and Compress first; use the existing bindings and command bar/status bar. Then Convert, Queue, History, Settings, real Cut/Split when available. No hardcoded mockup data, fictitious cloud/projects/stats, duplicate navigation, trademark symbol or fabricated charts. Use the real product logo if available, not decorative frame as a substitute.
+4. Style all remaining controls and dialogs, inspect popup, hover, selected, keyboard focus, error, disabled, high contrast, reduced motion, light/dark/system. Ensure drag-drop overlays never intercept input. Check actual contrast on final composited surfaces; primary/secondary text targets 4.5:1 and visible focus boundaries 3:1. Test minimum window 920x620 DIP, 1280/1536/1920 wide and 100–200% scaling; collapse inspector below 1280 DIP.
+5. Run dotnet build FrameForge.slnx -c Release and dotnet test FrameForge.slnx -c Release on Windows. Run the actual app, verify both languages and theme switching while open; verify original media behavior and output validation. Record actual evidence; no synthetic screenshot. Update design system adoption status only after verification. Commit and non-force push main. No Actions, no subtree changes.
+
+This delivery stages resource definitions and design rules only. XAML compilation, actual WPF appearance and real Windows tests remain to be executed by the coding agent.

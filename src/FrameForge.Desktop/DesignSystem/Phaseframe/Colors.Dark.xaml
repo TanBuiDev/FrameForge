@@ -99,4 +99,36 @@
         <GradientStop Offset="0" Color="#386D41B8" />
         <GradientStop Offset="1" Color="#008C64EF" />
     </RadialGradientBrush>
+
+    <SolidColorBrush x:Key="PhaseSelectionBorderBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseSelectionTextBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseControlFocusOnDarkBrush" Color="#D0F85D" />
+    <SolidColorBrush x:Key="PhaseHeroBorderBrush" Color="#6B5B92" />
+    <SolidColorBrush x:Key="PhaseHeaderShineBrush" Color="#36B5A5FF" />
+    <SolidColorBrush x:Key="PhaseCardHeaderBrush" Color="#242436" />
+    <SolidColorBrush x:Key="PhaseGlowVioletBrush" Color="#4D8C64EF" />
+    <SolidColorBrush x:Key="PhaseGlowCitronBrush" Color="#3DD0F85D" />
+    <SolidColorBrush x:Key="PhaseTimelineMarkerBrush" Color="#B19AF7" />
+    <SolidColorBrush x:Key="PhaseTimelineGridBrush" Color="#37364A" />
+    <RadialGradientBrush x:Key="PhaseVioletHaloBrush" Center="0.92,0.05" GradientOrigin="0.92,0.05" RadiusX="0.65" RadiusY="0.85">
+        <GradientStop Offset="0" Color="#4D8C64EF" />
+        <GradientStop Offset="1" Color="#00000000" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="PhaseCitronHaloBrush" Center="0.03,0.94" GradientOrigin="0.03,0.94" RadiusX="0.65" RadiusY="0.85">
+        <GradientStop Offset="0" Color="#3DD0F85D" />
+        <GradientStop Offset="1" Color="#00000000" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="PhaseHeaderVeilBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#FF171724" />
+        <GradientStop Offset="0.45" Color="#F5171724" />
+        <GradientStop Offset="0.8" Color="#00171724" />
+        <GradientStop Offset="1" Color="#00171724" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PhaseHeroVeilBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#00201A37" />
+        <GradientStop Offset="0.26" Color="#BD201A37" />
+        <GradientStop Offset="0.5" Color="#E6201A37" />
+        <GradientStop Offset="0.74" Color="#BD201A37" />
+        <GradientStop Offset="1" Color="#00201A37" />
+    </LinearGradientBrush>
 </ResourceDictionary>

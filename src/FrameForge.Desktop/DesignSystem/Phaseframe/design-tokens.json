@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "name": "Phaseframe Studio",
   "brand": {
     "graphite": "#191923",
@@ -60,7 +60,17 @@
     "PhaseBrandCitronBrush": "#D0F85D",
     "PhaseBrandMineralVioletBrush": "#A99AF7",
     "PhaseBrandGraphiteBrush": "#191923",
-    "PhaseBrandWarmPaperBrush": "#F4F1EA"
+    "PhaseBrandWarmPaperBrush": "#F4F1EA",
+    "PhaseSelectionBorderBrush": "#55720D",
+    "PhaseSelectionTextBrush": "#35450D",
+    "PhaseControlFocusOnDarkBrush": "#D0F85D",
+    "PhaseHeroBorderBrush": "#75648E",
+    "PhaseHeaderShineBrush": "#5CFFFFFF",
+    "PhaseCardHeaderBrush": "#F0EDF8",
+    "PhaseGlowVioletBrush": "#268C64EF",
+    "PhaseGlowCitronBrush": "#22A4C829",
+    "PhaseTimelineMarkerBrush": "#B19AF7",
+    "PhaseTimelineGridBrush": "#3A364D"
   },
   "dark": {
     "CanvasBgBrush": "#101119",
@@ -115,7 +125,17 @@
     "PhaseBrandCitronBrush": "#D0F85D",
     "PhaseBrandMineralVioletBrush": "#A99AF7",
     "PhaseBrandGraphiteBrush": "#191923",
-    "PhaseBrandWarmPaperBrush": "#F4F1EA"
+    "PhaseBrandWarmPaperBrush": "#F4F1EA",
+    "PhaseSelectionBorderBrush": "#D0F85D",
+    "PhaseSelectionTextBrush": "#D0F85D",
+    "PhaseControlFocusOnDarkBrush": "#D0F85D",
+    "PhaseHeroBorderBrush": "#6B5B92",
+    "PhaseHeaderShineBrush": "#36B5A5FF",
+    "PhaseCardHeaderBrush": "#242436",
+    "PhaseGlowVioletBrush": "#4D8C64EF",
+    "PhaseGlowCitronBrush": "#3DD0F85D",
+    "PhaseTimelineMarkerBrush": "#B19AF7",
+    "PhaseTimelineGridBrush": "#37364A"
   },
   "layout": {
     "sidebarExpanded": 216,
@@ -142,7 +162,10 @@
       "width": 920,
       "height": 620
     },
-    "wideBreakpoint": 1280
+    "wideBreakpoint": 1280,
+    "headerTextSafeFraction": 0.55,
+    "heroMinHeight": 180,
+    "timelineMinHeight": 150
   },
   "typography": {
     "family": "Segoe UI Variable, Segoe UI",
@@ -153,11 +176,21 @@
     "caption": 12
   },
   "motion": {
-    "enabledByDefault": true,
+    "enabledByDefault": false,
     "hoverMs": 120,
     "selectionMs": 160,
     "panelMs": 180,
     "reducedMotion": "disable transitions",
-    "continuousBackgroundAnimation": false
+    "continuousBackgroundAnimation": false,
+    "note": "Optional implementation only; static by default; use reduced-motion and no perpetual animations."
+  },
+  "effects": {
+    "headerPatternOpacity": 0.68,
+    "importPatternOpacity": 0.8,
+    "sidebarPatternOpacity": 0.65,
+    "glassFrameMaxHeight": 180,
+    "lightHalo": "subtle",
+    "darkHalo": "moderate",
+    "runtimeRasterAssets": false
   }
 }

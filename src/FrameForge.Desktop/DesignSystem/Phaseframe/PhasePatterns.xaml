@@ -54,4 +54,30 @@
             </DrawingGroup>
         </DrawingBrush.Drawing>
     </DrawingBrush>
+
+    <!-- Theme-neutral faceted glass frame; decorative art, not the product logo. -->
+    <DrawingBrush x:Key="PhaseGlassFrameBrush" Viewbox="0,0,240,220" ViewboxUnits="Absolute" Viewport="0,0,1,1" ViewportUnits="RelativeToBoundingBox" Stretch="Uniform" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#00000000" Geometry="M0,0 H240 V220 H0 Z" />
+                <GeometryDrawing Brush="#283D2870" Geometry="M12,177 L133,120 230,164 108,218 Z" />
+                <GeometryDrawing Brush="#504F398B" Geometry="M24,166 L145,109 219,144 99,201 Z" />
+                <GeometryDrawing Geometry="M55,78 L133,32 192,65 192,141 113,188 55,155 Z M77,90 L133,57 170,78 170,128 113,162 77,141 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#D0F85D" />
+                            <GradientStop Offset="0.38" Color="#638575" />
+                            <GradientStop Offset="0.70" Color="#6654AD" />
+                            <GradientStop Offset="1" Color="#C4B0FF" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#996B4BB1" Geometry="M133,32 L152,22 211,55 192,65 Z M192,65 L211,55 211,130 192,141 Z" />
+                <GeometryDrawing Brush="#6859A3C0" Geometry="M55,78 L74,68 152,22 133,32 Z" />
+                <GeometryDrawing Geometry="M55,78 L133,32 192,65 192,141 113,188 55,155 Z M77,90 L133,57 170,78 170,128 113,162 77,141 Z">
+                    <GeometryDrawing.Pen><Pen Brush="#BCE2D7FF" Thickness="1.2" /></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
 </ResourceDictionary>
