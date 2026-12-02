@@ -2,12 +2,6 @@
 
 Status: design resources staged; no live UI replacement yet. This document is the implementation contract for the coding agent. Preserve all existing multimedia behavior. The approved direction combines a dark studio timeline with a light productivity workspace and dark signature navigation. The screenshots are layout/visual inspiration, not a source of runtime controls, text, or fake data.
 
-## 0. Mandatory execution gate — implement, do not generate images
-
-The owner has approved Phaseframe Studio. This is an implementation-only task. Do not call image generation/editing tools, create additional design concepts, generate background art, mockups or synthetic screenshots, or regenerate any existing visual asset. The required visual resources are already checked in (see section 3). Use them directly in actual WPF XAML/C#; adjust existing native vector geometry and brushes if necessary. No raster generation or external design dependency is needed.
-
-Start with current main checkout, baseline build/test, then integrate resources and change actual Views, ControlTemplates, bindings and theme logic as specified below. Do not end the task with a plan, image, asset pack, design document, or code pasted in chat. The deliverable is working application source committed on main, with local build/test evidence and honest reporting of remaining blockers. Screenshots are permitted only as real captures of the running app for validation, not AI-generated mockups. If one visual detail is not feasible, use the closest native XAML solution and continue the implementation. Do not spend time redesigning the approved visual direction.
-
 ## 1. Execution constraints
 
 Work only on main; no new branch, PR, fork or worktree. Inspect git status, preserve user changes, fetch origin main and fast-forward only when safe. Never reset/force-push, change visibility, modify upstream subtrees or create/run GitHub Actions. Build/test on local Windows. Commit tested changes on main and non-force push only if authorized and appropriate to remote visibility; report blockers. Current design resources do not change application behavior. Read AGENTS.md and Smart Cut & Split implementation spec. Do not reimplement media algorithms as part of redesign. Actual checkout may be newer than surveyed commit 33eac1d; adapt bindings to current code.
